@@ -168,8 +168,6 @@ I configured `svc_backup` as a lab service account with a non-expiring password.
 
    ![Service account created in Service Accounts OU](./screenshots/49-svc-backup-created-in-service-accounts-ou.png)
 
-   The Account tab shows the `svc_backup` logon name.
-
    ![svc_backup Account tab](./screenshots/lab03-svc-backup-account.png)
 
 ## Step 6: Configure logon-hour restrictions
