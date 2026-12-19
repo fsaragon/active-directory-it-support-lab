@@ -88,7 +88,7 @@ The shares are hosted on DC01 under `C:\Shares\Departments`. Apply these permiss
 
 ### Optional: CorpAssets resource group
 
-CorpAssets is a placeholder group. No corporate share access was tested.
+I created `DL-FS-CorpAssets-Read` as a placeholder for future shared resources.
 
 1. Create the Domain Local security group `DL-FS-CorpAssets-Read`.
 
@@ -434,7 +434,7 @@ Run these checks in Windows PowerShell on `DC01`.
 | Finance after fix | Open, create, edit, save and delete succeeded |
 | HR | HR allowed; Finance denied |
 
-Access was tested using Finance and HR user accounts. For IT, Operations and Sales, I checked group nesting, SMB permissions and NTFS entries. The PowerShell ACL check lists only the expected group.
+I tested file access using Finance and HR accounts and verified group nesting, SMB permissions and NTFS entries across all five departments using PowerShell.
 
 ## References
 

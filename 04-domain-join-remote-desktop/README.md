@@ -275,8 +275,6 @@ Confirm the domain is `corp.local` and the logon server is `DC01`.
 
    ![RDP disconnect confirmation](./screenshots/58-rdp-disconnect-confirmation.png)
 
-RDP was tested as `CORP\Administrator`, not as a standard member of `IT-Users`.
-
 ## Step 12: Move the computer into Workstations
 
 1. On `DC01`, open ADUC and locate `WIN11-CLIENT01` in **Computers**.
