@@ -75,7 +75,7 @@ Naming the VM does not rename Windows itself. The server hostname is configured 
 ### Troubleshooting: VM boots back into Windows Setup
 
 > [!TIP]
-> After installation, my server booted back into Windows Setup with the ISO still attached. Booting from the attached ISO again can reopen Setup.
+> After installation, my server booted back into Windows Setup because the installation ISO was still attached.
 >
 > To resolve the issue:
 >

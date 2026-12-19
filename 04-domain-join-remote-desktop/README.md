@@ -154,11 +154,9 @@ Incorrect DNS settings prevented the Windows 11 workstation from joining `corp.l
 
    ![Domain user sign-in hkim](./screenshots/32-domain-user-sign-in-hkim.png)
 
-2. Wait for the domain profile to load.
+2. Wait for the domain profile to load and the Windows desktop to appear.
 
    ![Domain user welcome hkim](./screenshots/33-domain-user-welcome-hkim.png)
-
-   Confirm the Windows desktop loads.
 
    ![Domain user desktop hkim](./screenshots/34-domain-user-desktop-hkim.png)
 

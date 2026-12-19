@@ -75,7 +75,7 @@ The domain controller enforces domain account lockout policy.
 
 ## Step 4: Test account lockout
 
-On the client, attempt to sign in as `CORP\hkim` using an incorrect password three times. The third failed attempt reaches the threshold. The lockout message may appear on a subsequent sign-in attempt.
+On the client, attempt to sign in as `CORP\hkim` using an incorrect password three times. The lockout message may appear on a subsequent sign-in attempt.
 
 ![hkim account locked after invalid passwords](./screenshots/69-hkim-account-locked-after-invalid-passwords.png)
 
@@ -113,9 +113,7 @@ Investigate repeated lockouts before unlocking again. Restore the previous polic
 
 ## Results
 
-- Verified a three-attempt lockout and successful sign-in after manual recovery in ADUC.
-
-Identity check: `whoami` returned `corp\hkim`.
+- Verified account lockout after three failed attempts, unlocked the account in ADUC and confirmed successful sign-in as `corp\hkim` using `whoami`.
 
 ![whoami sign-in check](./screenshots/76-hkim-whoami-sign-in.png)
 
