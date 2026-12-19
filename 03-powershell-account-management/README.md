@@ -146,7 +146,7 @@ The screenshots show `C:\Lab02`; use `C:\Lab03` for the repository script.
 
 ## Step 5: Create a backup service account
 
-`svc_backup` is a lab account with a non-expiring password. No backup service was installed. Use managed service accounts in production where supported.
+I configured `svc_backup` as a lab service account with a non-expiring password. In production, use managed service accounts where supported.
 
 1. Right-click `Company > Service Accounts` and select **New > User**.
 

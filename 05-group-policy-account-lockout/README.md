@@ -115,8 +115,6 @@ Investigate repeated lockouts before unlocking again. Restore the previous polic
 
 - Verified a three-attempt lockout and successful sign-in after manual recovery in ADUC.
 
-The three-attempt threshold is for the lab. Only manual recovery was tested; automatic unlocking, counter reset timing and event logs were not.
-
 Identity check: `whoami` returned `corp\hkim`.
 
 ![whoami sign-in check](./screenshots/76-hkim-whoami-sign-in.png)

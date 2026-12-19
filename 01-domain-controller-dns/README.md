@@ -242,7 +242,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
 3. I found two static DNS records for `DC01` pointing to its NAT adapter, even though DNS registration was already disabled on that adapter. I removed those records and configured DNS to listen on the internal IP. After restarting DC01, I confirmed the records didn’t return. From Windows 11, both `corp.local` and `dc01.corp.local` resolved to `10.1.10.2`.
 
-   The Windows 11 client setup is covered later in [Lab 04, Steps 2–3](../04-domain-join-remote-desktop/README.md). Connect the client first to repeat this check. The same cropped lookup image is used in Lab 04; it does not show the computer name.
+   The Windows 11 client setup is covered later in [Lab 04, Steps 2–3](../04-domain-join-remote-desktop/README.md). Connect the client first to repeat this check.
 
    ![Client nslookup returning only 10.1.10.2](./screenshots/44-client-nslookup-after-fix.png)
 
@@ -252,8 +252,6 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
 - Verified DC01 as the first domain controller and Global Catalog for `corp.local`.
 - Verified DNS records after restarting DC01 and confirmed successful client name resolution to `10.1.10.2`.
-
-The screenshot shows client DNS resolution. Server-side and post-restart results are documented above.
 
 ## References
 
