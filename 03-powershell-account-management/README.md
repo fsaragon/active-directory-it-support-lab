@@ -195,8 +195,6 @@ The screenshots show `C:\Lab02`; use `C:\Lab03` for the repository script.
 - Provisioned 24 accounts; verified sample OU placement and group membership.
 - Verified password-reset settings and disabled-account placement; configured a service account and logon-hour restrictions.
 
-Password-change and logon-hour settings were configured; enforcement was not tested. Disabling the account did not test active-session revocation.
-
 ## References
 
 - [New-ADUser](https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-aduser?view=windowsserver2022-ps)
