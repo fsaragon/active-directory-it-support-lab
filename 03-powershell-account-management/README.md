@@ -70,15 +70,18 @@ Run the script only in the `corp.local` lab.
 
    </details>
 
-2. Open **Active Directory Users and Computers**. Go to **Company > Departments > HR**. Look for Hana Kim from Lab 02 and four new users.
+2. Open **Active Directory Users and Computers** and navigate to **Company > Departments**. Compare the users in each department with the CSV.
+
+   - **HR** should contain Hana Kim from Lab 02 and four new users.
+   - **Finance**, **IT**, **Operations** and **Sales** should each contain five new users.
+
+   *Examples of user placement in two departments*
 
    ![The HR OU contains four CSV users and Hana Kim](./screenshots/33-hr-users-created-in-aduc.png)
 
-3. Check **Finance**, **IT**, **Operations** and **Sales**. Each should have five users.
-
    ![Five users in the Finance OU](./screenshots/34-finance-users-created-in-aduc.png)
 
-4. Compare one user’s group membership with the CSV. For example, double-click **Sarah Collins** in **Finance** and confirm that the **Member Of** tab lists `Finance-Users`.
+3. Compare one user’s group membership with the CSV. For example, double-click **Sarah Collins** in **Finance** and confirm that the **Member Of** tab lists `Finance-Users`.
 
    ![Sarah Collins belongs to Finance-Users](./screenshots/35-bulk-user-member-of-finance-users.png)
 
