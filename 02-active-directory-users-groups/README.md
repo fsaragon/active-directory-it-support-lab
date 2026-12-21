@@ -130,7 +130,7 @@ corp.local
 
    ![Check names for manual user](./screenshots/24-add-hkim-to-hr-users-check-names.png)
 
-3. Verify that Hana Kim appears under **Members**, then save the change.
+3. Verify that Hana Kim appears under **Members**, then select **OK** to save.
 
    ![Manual user added to HR-Users](./screenshots/25-hana-kim-added-to-hr-users.png)
 

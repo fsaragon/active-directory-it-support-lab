@@ -1,6 +1,6 @@
 # Lab 03: PowerShell & User Account Management
 
-I ran a PowerShell provisioning script for 24 employee records across five departments. The script uses the `Department` and `GroupName` fields in the CSV to select each user’s OU and security group.
+I reduced manual data entry during onboarding by using PowerShell to create accounts and assign group memberships in one batch. The CSV file listed 24 employees across five departments. I also reset a password, disabled an account, created a backup service account and set sign-in hours.
 
 ---
 

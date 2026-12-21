@@ -222,7 +222,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
    ![DNS Forward Lookup Zones showing corp.local and _msdcs.corp.local](./screenshots/38-dns-forward-lookup-zone-corp-local.png)
 
-3. Open `corp.local` and verify that the domain and domain controller records point to the internal IP address `10.1.10.2`.
+3. In `corp.local`, check that both the domain and `DC01` point to `10.1.10.2`. The workstation uses this address to reach `DC01`. The other address, `10.0.2.15`, belongs to the server’s NAT adapter.
 
 4. After configuring the workstation’s DNS settings in [Lab 04, Step 5](../04-domain-join-remote-desktop/README.md#step-5-correct-dns-and-retest), run the following commands on `WIN11-CLIENT01`.
 
@@ -234,7 +234,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
 5. Verify that both names resolve to `10.1.10.2`.
 
-   ![After a DNS cache flush, both corp.local and dc01.corp.local resolve to 10.1.10.2](./screenshots/44-client-nslookup-after-fix.png)
+   ![Both corp.local and dc01.corp.local resolve to 10.1.10.2.](./screenshots/44-client-nslookup-after-fix.png)
 
 ---
 
