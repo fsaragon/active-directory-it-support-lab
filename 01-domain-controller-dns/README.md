@@ -216,7 +216,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
 1. In **Server Manager**, select **Tools > DNS**.
 
-   ![Tools menu showing DNS Manager](./screenshots/37-tools-dns-manager.png)
+   ![Server Manager Tools menu with DNS highlighted](./screenshots/37-tools-dns-manager.png)
 
 2. Expand **DC01 > Forward Lookup Zones** and verify that `_msdcs.corp.local` and `corp.local` exist.
 

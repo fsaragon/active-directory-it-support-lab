@@ -43,7 +43,7 @@ I built an Active Directory environment using Windows Server 2022 and Windows 11
   </tr>
 </table>
 
-\- Created departmental global security groups and verified Hana Kim’s membership in `HR-Users`.
+\- Created departmental security groups and verified Hana Kim’s membership in `HR-Users`.
 
 <table>
   <tr>
