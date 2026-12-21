@@ -1,6 +1,6 @@
 # Lab 02: Active Directory Users, Groups & OUs
 
-I created an organizational unit (OU) and security group for each department, then added Hana Kim to `HR-Users`.
+The directory was organized into five departments, each with its own OU and security group. Before automating account creation, I manually created an HR user and assigned group membership.
 
 ## Directory structure
 
@@ -130,7 +130,7 @@ corp.local
 
    ![Check names for manual user](./screenshots/24-add-hkim-to-hr-users-check-names.png)
 
-3. Save the change and verify that Hana Kim appears under **Members**.
+3. Verify that Hana Kim appears under **Members**, then save the change.
 
    ![Manual user added to HR-Users](./screenshots/25-hana-kim-added-to-hr-users.png)
 

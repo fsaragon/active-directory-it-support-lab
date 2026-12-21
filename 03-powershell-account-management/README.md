@@ -1,6 +1,6 @@
 # Lab 03: PowerShell User Provisioning & Account Management
 
-I ran a PowerShell provisioning script for 24 employee records across five departments.
+I ran a PowerShell provisioning script for 24 employee records across five departments. The script uses the `Department` and `GroupName` fields in the CSV to select each user’s OU and security group.
 
 ---
 
@@ -98,7 +98,7 @@ The original script used `C:\Lab02` and a hardcoded lab password. The published 
 
    ![The HR OU contains four CSV users and Hana Kim](./screenshots/33-hr-users-created-in-aduc.png)
 
-3. Check the remaining department OUs against the CSV.
+3. Check the remaining department OUs against the CSV. The Finance OU should contain five users.
 
    ![Five users in the Finance OU](./screenshots/34-finance-users-created-in-aduc.png)
 

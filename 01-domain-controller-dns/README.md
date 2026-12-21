@@ -1,6 +1,6 @@
 # Lab 01: Domain Controller & DNS
 
-I deployed `DC01` as the first domain controller for `corp.local` and configured DNS so workstations could locate it.
+To manage employee accounts and computers centrally, I deployed a Windows Server 2022 domain controller and created the `corp.local` domain. DNS was configured to allow workstations to locate the domain controller.
 
 ## Network configuration
 
@@ -134,7 +134,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
    ![Add required features for Active Directory Domain Services](./screenshots/22-add-ad-ds-required-features.png)
 
-3. Keep the default **Features** and continue to **Confirmation**.
+3. Keep the default **Features**, review the **AD DS** page and continue to **Confirmation**.
 
    ![Active Directory Domain Services information page](./screenshots/23-active-directory-domain-services-info-page.png)
 
@@ -180,11 +180,11 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
 5. Keep the default database, log and SYSVOL paths.
 
-6. Review the warnings under **Prerequisites Check**. Select **Install** once the checks pass.
+6. Review the warnings under **Prerequisites Check**. The static IP warning mentions IPv4 and IPv6 without naming an adapter. Confirm that `AD-Lab Network` uses `10.1.10.2` and only NAT uses DHCP for IPv4.
 
    ![Prerequisites check passed with warnings about cryptography, IP addressing and DNS delegation](./screenshots/31-prerequisites-check-passed.png)
 
-   If the static IP warning appears, verify the internal adapter’s address and confirm that only NAT uses DHCP for IPv4.
+   Once the checks pass, select **Install**. `DC01` restarts automatically after promotion.
 
 ## Step 7: Verify the domain controller
 
@@ -228,7 +228,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
    - In **DNS Manager**, check **DC01 > Properties > Interfaces** and **corp.local > Properties > Name Servers** for the unwanted NAT address.
    - Check the zone again after restarting `DC01`.
 
-4. After [setting client DNS to `10.1.10.2`](../04-domain-join-remote-desktop/README.md#step-5-correct-dns-and-retest), run `nslookup` on `WIN11-CLIENT01`. Both `corp.local` and `dc01.corp.local` should resolve to `10.1.10.2`.
+4. After [setting client DNS to `10.1.10.2`](../04-domain-join-remote-desktop/README.md#step-5-correct-dns-and-retest), run `nslookup corp.local` and `nslookup dc01.corp.local` on `WIN11-CLIENT01`. Verify that both names resolve to `10.1.10.2`.
 
    ![After a DNS cache flush, both corp.local and dc01.corp.local resolve to 10.1.10.2](./screenshots/44-client-nslookup-after-fix.png)
 
