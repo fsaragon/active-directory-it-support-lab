@@ -247,6 +247,8 @@ User account → Global department group → Domain Local resource group → NTF
 
    ![Finance user identity and group membership verified](./screenshots/58-finance-user-identity-and-group-membership-verified.png)
 
+   The share allows authenticated users to make changes. Check the Finance folder’s NTFS permissions to see why Lauren is still blocked.
+
 5. On `DC01`, open **Properties > Security > Advanced > Effective Access** for the Finance folder.
 
    - Choose **Select a user**, enter `lmorgan` and select **Check Names**.
@@ -299,7 +301,7 @@ Sign out of `WIN11-CLIENT01` and sign back in as `CORP\lmorgan` to refresh group
 5. On `DC01`, check Lauren Morgan’s **Effective Access** again.
 
    - Lauren now has **List folder / read data**, **Create files / write data** and **Delete**.
-   - Lauren could delete the test file even though **Delete subfolders and files** remains unavailable on the parent folder.
+   - Lauren deleted the test file. Windows allows deletion with **Delete** on the file or **Delete subfolders and files** on its parent folder.
    - **Change permissions** and **Take ownership** remain unavailable.
 
    ![Lauren Morgan can read, write and delete files, while Full control and Change permissions remain unavailable](./screenshots/70-finance-user-effective-access-after-fix.png)
