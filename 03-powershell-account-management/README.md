@@ -1,85 +1,88 @@
-# Lab 03: PowerShell User Provisioning & Account Management
+# Lab 03: PowerShell & User Account Management
 
-I ran a PowerShell provisioning script for 24 employee records across five departments. The script uses the `Department` and `GroupName` fields in the CSV to select each user’s OU and security group.
+I used PowerShell to create accounts from a list of 24 employees. The script reads the CSV file to find each person’s department and security group.
 
 ---
 
-## Step 1: Prepare the provisioning files
+## Step 1: Prepare the files
 
-Run the script only in the lab domain, after creating the OUs and groups in Lab 02.
+Complete [Lab 02](../02-active-directory-users-groups/README.md) first. Run the script only in the `corp.local` lab.
 
-The original script used `C:\Lab02` and a hardcoded lab password. The published script uses `C:\Lab03` and prompts for the password with `Read-Host -AsSecureString`.
-
-1. On `DC01`, sign in as a domain administrator and create `C:\Lab03` in elevated Windows PowerShell.
+1. Sign in to `DC01` as a domain administrator. Right-click **Windows PowerShell** and select **Run as administrator**.
 
    ![Open PowerShell as Administrator](./screenshots/27-open-powershell-as-administrator.png)
+
+2. Create the `C:\Lab03` folder.
 
    ```powershell
    New-Item -ItemType Directory -Path 'C:\Lab03' -Force
    ```
 
-2. Save [bulk-users.csv](bulk-users.csv) as `C:\Lab03\bulk-users.csv`.
+3. Save [bulk-users.csv](bulk-users.csv) and [Create-BulkUsers.ps1](Create-BulkUsers.ps1) in `C:\Lab03`. Older screenshots show `C:\Lab02`.
 
    <details>
-   <summary>Original CSV creation</summary>
+   <summary>Creating the original CSV file</summary>
 
-   ![Create bulk users CSV with PowerShell](./screenshots/28-create-bulk-users-csv-with-powershell.png)
+   ![PowerShell saves the original employee list as a CSV file](./screenshots/28-create-bulk-users-csv-with-powershell.png)
 
    </details>
 
-3. Check the CSV fields in PowerShell (`FirstName`, `LastName`, `Username`, `Department` and `GroupName`).
+4. Display the employee list in PowerShell.
 
    ```powershell
    $rows = Import-Csv 'C:\Lab03\bulk-users.csv' -ErrorAction Stop
    $rows | Format-Table
    ```
 
-   ![PowerShell lists 24 CSV records across HR, IT, Finance, Sales and Operations](./screenshots/29-verify-bulk-users-csv-import.png)
+   ![PowerShell lists 24 employees across five departments](./screenshots/29-verify-bulk-users-csv-import.png)
 
-   Verify that the CSV contains 24 rows and 24 unique usernames.
+   Count the rows and unique usernames. Both commands should return `24`.
 
    ```powershell
    $rows.Count
    ($rows.Username | Sort-Object -Unique).Count
    ```
 
-4. Save [Create-BulkUsers.ps1](Create-BulkUsers.ps1) as `C:\Lab03\Create-BulkUsers.ps1`.
+## Step 2: Create and check the accounts
 
-   <details>
-   <summary>Original script creation</summary>
+1. Run the script in PowerShell. Enter a temporary password when prompted. Each new user must change it at first sign-in.
 
-   ![Create bulk users script](./screenshots/30-create-bulk-users-script.png)
-
-   </details>
-
-5. Verify that the script uses `Department` for the OU and `GroupName` for group membership. Each user must change their password at first sign-in.
-
-   <details>
-   <summary>Review the original PowerShell script</summary>
-
-   ![Review bulk users script](./screenshots/31-review-bulk-users-script.png)
-
-   </details>
-
-## Step 2: Run the provisioning script and verify accounts
-
-1. Run the script in elevated PowerShell.
-   
    ```powershell
    Set-Location C:\Lab03
    .\Create-BulkUsers.ps1
    ```
-   
-   Enter a temporary password that meets the domain policy. If the script stops, check which accounts and group memberships already exist before running it again.
+
+   If you see an error, check which accounts and group memberships already exist before trying again.
 
    <details>
-   <summary>Running the original script</summary>
+   <summary>Original script screenshots</summary>
 
-   ![Original script invoked from the previous lab folder](./screenshots/32-invoke-bulk-user-script.png)
+   The script linked above asks for a password. The original version stored it in the script.
+
+   ![Creating the PowerShell script](./screenshots/30-create-bulk-users-script.png)
+
+   ![The script uses each employee’s department and group from the CSV file](./screenshots/31-review-bulk-users-script.png)
+
+   ![Running the original script from C:\Lab02](./screenshots/32-invoke-bulk-user-script.png)
 
    </details>
 
-   Check each CSV account’s status and OU in Active Directory.
+2. Open **Active Directory Users and Computers**. Go to **Company > Departments > HR**. Look for Hana Kim from Lab 02 and four new users.
+
+   ![The HR OU contains four CSV users and Hana Kim](./screenshots/33-hr-users-created-in-aduc.png)
+
+3. Check **Finance**, **IT**, **Operations** and **Sales**. Each should have five users.
+
+   ![Five users in the Finance OU](./screenshots/34-finance-users-created-in-aduc.png)
+
+4. In **Finance**, double-click **Sarah Collins**. Check that **Member Of** lists `Finance-Users`, then close her properties.
+
+   ![Sarah Collins belongs to Finance-Users](./screenshots/35-bulk-user-member-of-finance-users.png)
+
+   <details>
+   <summary>Optional PowerShell check for all 24 accounts</summary>
+
+   Run this before Step 4. The last two lines should show `Found: 24` and `Enabled: 24`.
 
    ```powershell
    $rows = Import-Csv 'C:\Lab03\bulk-users.csv' -ErrorAction Stop
@@ -92,97 +95,99 @@ The original script used `C:\Lab02` and a hardcoded lab password. The published 
    "Enabled: $(@($accounts | Where-Object { $_.Enabled }).Count)"
    ```
 
-   Expect 24 accounts found and 24 enabled. Disabling Austin Bell in Step 4 reduces the enabled count to 23.
+   The table shows each account’s username, status and location. After you disable Austin Bell in Step 4, expect `Enabled: 23`.
 
-2. In **Active Directory Users and Computers (ADUC)**, open `Company > Departments > HR`. Expect five accounts, including Hana Kim and the four HR users from the CSV.
-
-   ![The HR OU contains four CSV users and Hana Kim](./screenshots/33-hr-users-created-in-aduc.png)
-
-3. Compare the remaining OUs with the CSV. Finance, IT, Operations and Sales should each contain five users.
-
-   ![Five users in the Finance OU](./screenshots/34-finance-users-created-in-aduc.png)
-
-4. In **Sarah Collins > Member Of**, verify `Finance-Users` membership.
-
-   ![Sarah Collins belongs to Finance-Users](./screenshots/35-bulk-user-member-of-finance-users.png)
+   </details>
 
 ---
 
-## Step 3: Reset a user password
+## Step 3: Reset Sarah Collins’s password
 
-1. In the Finance OU, right-click Sarah Collins (`scollins`) and select **Reset Password**.
+1. In **Finance**, right-click **Sarah Collins** (`scollins`) and select **Reset Password**.
 
-   ![Reset user password menu](./screenshots/36-reset-sarah-collins-password-menu.png)
+   ![Reset Password on Sarah Collins’s account](./screenshots/36-reset-sarah-collins-password-menu.png)
 
-2. Set a temporary password and select **User must change password at next logon**.
+2. Enter a new temporary password twice. Select **User must change password at next logon**, then **OK**.
 
-   ![Reset user password options](./screenshots/37-reset-sarah-collins-password-options.png)
+   ![Sarah must change her password at next sign-in](./screenshots/37-reset-sarah-collins-password-options.png)
 
-3. Verify that ADUC reports a successful reset.
+3. Confirm the reset succeeded.
 
-   ![Password reset success](./screenshots/38-sarah-collins-password-reset-success.png)
+   ![Active Directory confirms the password reset](./screenshots/38-sarah-collins-password-reset-success.png)
 
-4. In Sarah’s properties, verify the password-change requirement on the **Account** tab.
+4. Double-click **Sarah Collins** and open **Account**. Confirm **User must change password at next logon** is still checked.
 
-   ![Password change required](./screenshots/39-sarah-collins-password-change-required.png)
+   ![The Account tab shows that Sarah must change her password](./screenshots/39-sarah-collins-password-change-required.png)
 
-## Step 4: Disable and move a user account
+## Step 4: Disable Austin Bell’s account
 
-1. In Sales, right-click Austin Bell (`abell`) and select **Disable Account**.
+1. In **Sales**, right-click **Austin Bell** (`abell`) and select **Disable Account**.
 
-   ![Disable account menu](./screenshots/40-disable-austin-bell-account-menu.png)
+   ![Disable Account on Austin Bell’s account](./screenshots/40-disable-austin-bell-account-menu.png)
 
-   Verify the account is disabled.
+   Look for the confirmation message.
 
-   ![Account disabled success](./screenshots/41-austin-bell-account-disabled-success.png)
+   ![Active Directory confirms that Austin’s account is disabled](./screenshots/41-austin-bell-account-disabled-success.png)
 
-2. Right-click the disabled account, select **Move** and choose `Company > Disabled Users`.
+2. Right-click his account again and select **Move**.
 
-   ![Move disabled account menu](./screenshots/42-move-austin-bell-menu.png)
+   ![Move on Austin Bell’s account](./screenshots/42-move-austin-bell-menu.png)
 
-   ![Move disabled account to Disabled Users](./screenshots/43-move-austin-bell-to-disabled-users.png)
+3. Choose **Company > Disabled Users** and select **OK**.
 
-3. Verify Austin Bell appears in **Disabled Users**.
+   ![Disabled Users selected under Company](./screenshots/43-move-austin-bell-to-disabled-users.png)
 
-   ![Disabled account in Disabled Users OU](./screenshots/44-austin-bell-in-disabled-users-ou.png)
+4. Open **Disabled Users** and look for **Austin Bell**.
+
+   ![Austin Bell listed in Disabled Users](./screenshots/44-austin-bell-in-disabled-users-ou.png)
 
 ## Step 5: Create a backup service account
 
-I configured `svc_backup` as a lab service account with a non-expiring password. In production, use managed service accounts where supported.
+A service account lets a program run tasks like scheduled backups.
 
-1. Right-click `Company > Service Accounts` and select **New > User**.
+1. Under **Company**, right-click **Service Accounts** and select **New > User**.
 
-   ![Create service account menu](./screenshots/45-create-service-account-menu.png)
+   ![New user in Service Accounts](./screenshots/45-create-service-account-menu.png)
 
-2. Enter `Service` as the first name, `Backup` as the last name and `svc_backup` as the logon name.
+2. Enter these details and select **Next**.
 
-   ![Create service account user info](./screenshots/46-create-svc-backup-user-info.png)
+   | First name | Last name | User logon name |
+   |---|---|---|
+   | `Service` | `Backup` | `svc_backup` |
 
-3. Set a unique lab password. Clear **User must change password at next logon**, enable **Password never expires** and leave the account enabled.
+   ![Service Backup with the logon name svc_backup](./screenshots/46-create-svc-backup-user-info.png)
 
-   ![Create service account password options](./screenshots/47-create-svc-backup-password-options.png)
+3. Set a unique lab password.
 
-   Select **Next**. Verify `svc_backup@corp.local` and **The password never expires** on the summary page, then select **Finish**.
+   - Clear **User must change password at next logon**.
+   - For this lab only, select **Password never expires**.
+   - Leave the account enabled and select **Next**.
 
-   ![Create service account confirmation](./screenshots/48-create-svc-backup-confirmation.png)
+   ![Password never expires selected for the lab account](./screenshots/47-create-svc-backup-password-options.png)
 
-4. Under **Service Accounts > Service Backup > Account**, verify the logon name is `svc_backup`.
+4. Confirm `svc_backup@corp.local` and **The password never expires**, then select **Finish**.
 
-   ![Service account created in Service Accounts OU](./screenshots/49-svc-backup-created-in-service-accounts-ou.png)
+   ![Service Backup account summary](./screenshots/48-create-svc-backup-confirmation.png)
 
-   ![svc_backup Account tab](./screenshots/49b-svc-backup-account.png)
+5. In **Service Accounts**, double-click **Service Backup**.
 
-## Step 6: Configure logon-hour restrictions
+   ![Service Backup listed in Service Accounts](./screenshots/49-svc-backup-created-in-service-accounts-ou.png)
 
-1. In Sales, open the properties for Tyler Foster (`tfoster`) and select **Account > Logon Hours**.
+   On the **Account** tab, check that **User logon name** is `svc_backup`.
 
-   ![Test user Account tab](./screenshots/50-tyler-foster-account-tab.png)
+   ![The Account tab shows svc_backup as the logon name](./screenshots/49b-svc-backup-account.png)
 
-2. Start with all hours permitted (blue). Select the first six cells on Sunday and confirm the range is **12:00 AM to 6:00 AM**.
+## Step 6: Set Tyler Foster’s sign-in hours
+
+1. In **Sales**, double-click **Tyler Foster** (`tfoster`). Select **Account > Logon Hours**.
+
+   ![Logon Hours on Tyler Foster’s Account tab](./screenshots/50-tyler-foster-account-tab.png)
+
+2. On **Sunday**, select the first six boxes (**midnight to 6 AM**).
 
 3. Select **Logon Denied**, then **OK** and **Apply**.
 
-4. Reopen **Logon Hours**. Only the first six cells on Sunday should be white. All other hours should be blue.
+4. Reopen **Logon Hours**. Those six boxes should be white (denied) and all others blue (allowed).
 
    ![Tyler Foster’s logon hours show Sunday midnight to 6 AM denied and the rest of the week permitted](./screenshots/52-tyler-foster-logon-hours-saved.png)
 
@@ -190,9 +195,13 @@ I configured `svc_backup` as a lab service account with a non-expiring password.
 
 ## Results
 
-- Checked the HR and Finance OUs after the import and confirmed Sarah Collins’s membership in `Finance-Users`.
-- Verified Sarah’s password reset and next-sign-in requirement. Confirmed Austin Bell’s disabled account appeared in **Disabled Users**.
-- Created `svc_backup` and set Tyler Foster’s logon hours to deny access on Sundays from midnight to 6 AM.
+| Account or department | What I verified |
+|---|---|
+| HR and Finance | Five users in each department |
+| Sarah Collins | Member of `Finance-Users` with a password change required at next sign-in |
+| Austin Bell | Account disabled and moved to **Disabled Users** |
+| Service Backup | Logon name `svc_backup` |
+| Tyler Foster | Sunday sign-ins set to **Logon Denied** from midnight to 6 AM |
 
 ## References
 

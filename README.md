@@ -56,44 +56,44 @@ I built an Active Directory environment using Windows Server 2022 and Windows 11
   </tr>
 </table>
 
-### 03. [PowerShell User Provisioning & Account Management ➔](03-powershell-account-management/README.md)
+### 03. [PowerShell & User Account Management ➔](03-powershell-account-management/README.md)
 
-\- Ran a PowerShell provisioning script for **24 employee records** across five departments. Checked the HR and Finance OUs and confirmed Sarah Collins’s membership in `Finance-Users`.
+\- Used PowerShell to create accounts from a CSV file listing **24 employees** across five departments.
 
 <table>
   <tr>
-    <th width="50%">24 CSV records</th>
-    <th width="50%">PowerShell provisioning script</th>
+    <th width="50%">Employee list (CSV)</th>
+    <th width="50%">PowerShell script</th>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="50%"><a href="03-powershell-account-management/screenshots/29-verify-bulk-users-csv-import.png"><img src="03-powershell-account-management/screenshots/29-verify-bulk-users-csv-import.png" width="100%" alt="PowerShell lists all 24 input records across five departments."></a></td>
-    <td align="center" valign="middle" width="50%"><a href="03-powershell-account-management/screenshots/32-invoke-bulk-user-script.png"><img src="03-powershell-account-management/screenshots/32-invoke-bulk-user-script.png" width="100%" alt="PowerShell displays the original provisioning script and runs it from C:\Lab02."></a></td>
+    <td align="center" valign="middle" width="50%"><a href="03-powershell-account-management/screenshots/29-verify-bulk-users-csv-import.png"><img src="03-powershell-account-management/screenshots/29-verify-bulk-users-csv-import.png" width="100%" alt="PowerShell shows the department and group for each of the 24 employees."></a></td>
+    <td align="center" valign="middle" width="50%"><a href="03-powershell-account-management/screenshots/32-invoke-bulk-user-script.png"><img src="03-powershell-account-management/screenshots/32-invoke-bulk-user-script.png" width="100%" alt="PowerShell runs the script that creates user accounts and adds them to groups."></a></td>
   </tr>
 </table>
 
-\- Reset a password and required a change at next sign-in. Disabled a separate account and moved it to the Disabled Users OU.
+\- Reset Sarah Collins’s password. Disabled Austin Bell’s account and moved it to **Disabled Users**.
 
 <table>
   <tr>
-    <th width="50%">Password reset confirmed</th>
-    <th width="50%">Account disabled confirmed</th>
+    <th width="50%">Password reset</th>
+    <th width="50%">Account disabled</th>
   </tr>
   <tr>
     <td align="center" valign="middle" width="50%"><a href="03-powershell-account-management/screenshots/38-sarah-collins-password-reset-success.png"><img src="03-powershell-account-management/screenshots/38-sarah-collins-password-reset-success.png" width="100%" alt="Active Directory confirms that Sarah Collins’s password was reset."></a></td>
-    <td align="center" valign="middle" width="50%"><a href="03-powershell-account-management/screenshots/41-austin-bell-account-disabled-success.png"><img src="03-powershell-account-management/screenshots/41-austin-bell-account-disabled-success.png" width="100%" alt="Active Directory confirms that Austin Bell’s test account was disabled."></a></td>
+    <td align="center" valign="middle" width="50%"><a href="03-powershell-account-management/screenshots/41-austin-bell-account-disabled-success.png"><img src="03-powershell-account-management/screenshots/41-austin-bell-account-disabled-success.png" width="100%" alt="Active Directory confirms that Austin Bell’s account was disabled."></a></td>
   </tr>
 </table>
 
-\- Created a lab backup service account and configured logon-hour restrictions for a test user.
+\- Created the `svc_backup` service account and set Tyler Foster’s sign-in hours.
 
 <table>
   <tr>
     <th width="47%">Backup service account</th>
-    <th width="53%">Logon hours</th>
+    <th width="53%">Sign-in hours</th>
   </tr>
   <tr>
     <td align="center" valign="middle" width="47%"><a href="03-powershell-account-management/screenshots/49b-svc-backup-account.png"><img src="03-powershell-account-management/screenshots/49b-svc-backup-account.png" width="100%" alt="The Account tab for Service Backup shows the logon name svc_backup."></a></td>
-    <td align="center" valign="middle" width="53%"><a href="03-powershell-account-management/screenshots/52-tyler-foster-logon-hours-saved.png"><img src="03-powershell-account-management/screenshots/52-tyler-foster-logon-hours-saved.png" width="100%" alt="Tyler Foster’s logon hours deny sign-in on Sunday from midnight to 6 AM and allow all other hours."></a></td>
+    <td align="center" valign="middle" width="53%"><a href="03-powershell-account-management/screenshots/52-tyler-foster-logon-hours-saved.png"><img src="03-powershell-account-management/screenshots/52-tyler-foster-logon-hours-saved.png" width="100%" alt="Tyler Foster’s sign-in hours exclude Sundays from midnight to 6 AM."></a></td>
   </tr>
 </table>
 
