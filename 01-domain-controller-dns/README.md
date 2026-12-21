@@ -144,8 +144,6 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
    ![Confirm AD DS installation](./screenshots/24-confirm-ad-ds-installation.png)
 
-   ![AD DS installation progress](./screenshots/25-ad-ds-installation-progress.png)
-
 5. Once installation succeeds, select **Promote this server to a domain controller**.
 
    ![AD DS installation succeeded with promote link](./screenshots/26-ad-ds-installation-succeeded-promote-link.png)
