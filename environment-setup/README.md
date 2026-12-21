@@ -8,9 +8,11 @@ I set up a Windows Server 2022 VM and a Windows 11 Pro VM in VirtualBox for the 
 ## Software and hardware
 
 - [Oracle VirtualBox](https://www.virtualbox.org/wiki/Downloads)
-- 64-bit Intel or AMD host with virtualization enabled, sufficient disk space and 24 GB RAM recommended (12 GB assigned to the VMs)
+- 64-bit Intel or AMD host with virtualization enabled and enough free space for both virtual disks
 - [Windows Server 2022 Evaluation ISO](https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022) and [Windows 11 x64 ISO](https://www.microsoft.com/en-us/software-download/windows11) with a valid Pro license
 - Lab-only passwords and security answers
+
+I assigned 8 GB of RAM to `DC01` and 4 GB to `WIN11-CLIENT01`. I recommend 24 GB of host RAM to run both VMs alongside other applications.
 
 ---
 
@@ -46,7 +48,7 @@ I set up a Windows Server 2022 VM and a Windows 11 Pro VM in VirtualBox for the 
 
    ![DC01 virtual hard disk size](./screenshots/03-dc01-hard-disk.png)
 
-4. Verify the **Details** view matches the VM configuration above, including the mounted ISO and NAT adapter.
+4. In **Details**, verify the memory and processor settings. Under **Storage**, confirm that the server ISO is mounted. Under **Network**, check that **Adapter 1** shows **NAT**.
 
    ![DC01 virtual machine summary](./screenshots/04-dc01-vm-summary.png)
 
@@ -75,14 +77,7 @@ Naming the VM does not rename Windows itself. The server hostname is configured 
 ### Troubleshooting: VM boots back into Windows Setup
 
 > [!TIP]
-> After installation, my server booted back into Windows Setup because the installation ISO was still attached.
->
-> To resolve the issue:
->
-> 1. Shut down the VM from the installer and return to VirtualBox Manager.
-> 2. Select `DC01` and open **Settings > Storage**. Select the Windows Server ISO attached to the virtual optical drive (SATA Port 1 in screenshot 04).
-> 3. Use the optical drive menu to remove the ISO. Leave the virtual hard disk (`DC01.vdi`) attached and select **OK**.
-> 4. Start `DC01` and confirm Windows boots from the virtual hard disk rather than reopening Setup.
+> If the VM returns to Windows Setup after installation, shut it down and open **Settings > Storage** in VirtualBox Manager. Eject the installer ISO from the virtual optical drive (SATA Port 1 in screenshot 04). Leave `DC01.vdi` attached, start the VM and confirm Windows boots from the virtual hard disk.
 
 ## Step 3: Complete Windows Server sign-in and verify Server Manager
 
@@ -102,7 +97,7 @@ Naming the VM does not rename Windows itself. The server hostname is configured 
 
    ![Windows Server 2022 desktop loaded after successful sign-in](./screenshots/11-server-desktop-loaded.png)
 
-Use the local Administrator account until DC01 is promoted in Lab 01.
+   Use the local Administrator account until DC01 is promoted in Lab 01.
 
 5. Open **Server Manager** from Start if it does not launch automatically. Confirm that the **Dashboard** loads.
 
@@ -132,7 +127,7 @@ Use the local Administrator account until DC01 is promoted in Lab 01.
 3. Expand **Specify virtual hard disk**, select **Create a New Virtual Hard Disk**, and configure:
 
    - **Location:** Default `WIN11-CLIENT01.vdi` path
-   - **Disk Size:** `80 GB` recommended (`64 GB` minimum). I used `60 GB` in the original VM.
+   - **Disk Size:** Choose `80 GB` for a new build. Windows 11 requires at least `64 GB`. The original client screenshots show a `60 GB` disk.
    - **Hard Disk File Type and Format:** VDI (VirtualBox Disk Image)
    - **Pre-allocate Full Size:** Unchecked
 
@@ -140,7 +135,7 @@ Use the local Administrator account until DC01 is promoted in Lab 01.
 
    ![WIN11-CLIENT01 virtual hard disk size](./screenshots/15-win11-hard-disk.png)
 
-4. Verify the **Details** view matches the VM configuration above, including the ISO, TPM 2.0, EFI, Secure Boot and NAT.
+4. In **Details**, verify TPM 2.0, EFI and Secure Boot. Under **Storage**, check the ISO and the disk size you selected. Under **Network**, confirm that **Adapter 1** shows **NAT**.
 
    ![WIN11-CLIENT01 virtual machine summary](./screenshots/16-win11-vm-summary.png)
 

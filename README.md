@@ -20,12 +20,12 @@ The lab series covers:
 
 ### 01. [Domain Controller & DNS ➔](01-domain-controller-dns/README.md)
 
-\- Deployed AD DS and DNS on `DC01` with a static IP address. Verified name resolution from Windows 11 using `nslookup`.
+\- Deployed AD DS and DNS on `DC01` with a static IP address. Verified that `corp.local` and `dc01.corp.local` both resolved to `10.1.10.2` using `nslookup`.
 
 <table>
   <tr>
     <th width="51%">AD DS and DNS roles</th>
-    <th width="49%">Client DNS lookups</th>
+    <th width="49%">DNS lookup results</th>
   </tr>
   <tr>
     <td align="center" valign="middle" width="51%"><a href="01-domain-controller-dns/screenshots/34-server-manager-ad-ds-dns-roles.png"><img src="01-domain-controller-dns/screenshots/34-server-manager-ad-ds-dns-roles.png" width="100%" alt="Server Manager lists AD DS and DNS under Roles and Server Groups."></a></td>
@@ -52,18 +52,18 @@ The lab series covers:
 
 <table>
   <tr>
-    <th width="65%">Departmental security groups</th>
+    <th width="65%">Departmental group scopes</th>
     <th width="35%">HR group membership</th>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="65%"><a href="02-active-directory-users-groups/screenshots/21-department-security-groups-created.png"><img src="02-active-directory-users-groups/screenshots/21-department-security-groups-created.png" width="100%" alt="ADUC shows five departmental security groups in the Groups OU."></a></td>
+    <td align="center" valign="middle" width="65%"><a href="06-smb-ntfs-permissions/screenshots/15-resource-permission-groups-with-descriptions.png"><img src="06-smb-ntfs-permissions/screenshots/15-resource-permission-groups-with-descriptions.png" width="100%" alt="The Type column in ADUC shows all five department groups as Global and the file access groups as Domain Local."></a></td>
     <td align="center" valign="middle" width="35%"><a href="02-active-directory-users-groups/screenshots/26-hana-kim-member-of-hr-users.png"><img src="02-active-directory-users-groups/screenshots/26-hana-kim-member-of-hr-users.png" width="100%" alt="Hana Kim belongs to Domain Users and HR-Users."></a></td>
   </tr>
 </table>
 
 ### 03. [PowerShell User Provisioning & Account Management ➔](03-powershell-account-management/README.md)
 
-\- Provisioned **24 employee accounts** from a CSV file with PowerShell. Verified OU placement and group membership for a sample of users.
+\- Ran a PowerShell provisioning script for **24 employee records** across five departments. Checked the HR and Finance OUs and confirmed Sarah Collins’s membership in `Finance-Users`.
 
 <table>
   <tr>
@@ -72,7 +72,7 @@ The lab series covers:
   </tr>
   <tr>
     <td align="center" valign="middle" width="50%"><a href="03-powershell-account-management/screenshots/29-verify-bulk-users-csv-import.png"><img src="03-powershell-account-management/screenshots/29-verify-bulk-users-csv-import.png" width="100%" alt="PowerShell lists all 24 input records across five departments."></a></td>
-    <td align="center" valign="middle" width="50%"><a href="03-powershell-account-management/screenshots/32-bulk-users-created-successfully.png"><img src="03-powershell-account-management/screenshots/32-bulk-users-created-successfully.png" width="100%" alt="PowerShell displays and invokes the CSV-driven provisioning script without visible errors."></a></td>
+    <td align="center" valign="middle" width="50%"><a href="03-powershell-account-management/screenshots/32-invoke-bulk-user-script.png"><img src="03-powershell-account-management/screenshots/32-invoke-bulk-user-script.png" width="100%" alt="PowerShell displays the original provisioning script and runs it from C:\Lab02."></a></td>
   </tr>
 </table>
 
@@ -84,7 +84,7 @@ The lab series covers:
     <th width="50%">Account disabled confirmed</th>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="50%"><a href="03-powershell-account-management/screenshots/38-sarah-collins-password-reset-success.png"><img src="03-powershell-account-management/screenshots/38-sarah-collins-password-reset-success.png" width="100%" alt="Active Directory confirms the password change for Sarah Collins."></a></td>
+    <td align="center" valign="middle" width="50%"><a href="03-powershell-account-management/screenshots/38-sarah-collins-password-reset-success.png"><img src="03-powershell-account-management/screenshots/38-sarah-collins-password-reset-success.png" width="100%" alt="Active Directory confirms that Sarah Collins’s password was reset."></a></td>
     <td align="center" valign="middle" width="50%"><a href="03-powershell-account-management/screenshots/41-austin-bell-account-disabled-success.png"><img src="03-powershell-account-management/screenshots/41-austin-bell-account-disabled-success.png" width="100%" alt="Active Directory confirms that Austin Bell’s test account was disabled."></a></td>
   </tr>
 </table>
@@ -110,7 +110,7 @@ The lab series covers:
   </tr>
 </table>
 
-\- Added `IT-Users` to Remote Desktop Users. Tested RDP as a domain administrator and verified the remote hostname.
+\- Added `IT-Users` to Remote Desktop Users. Connected to `WIN11-CLIENT01` as `CORP\Administrator` and verified the remote session with `whoami` and `hostname`.
 
 <table>
   <tr>
@@ -147,26 +147,26 @@ The lab series covers:
   </tr>
   <tr>
     <td align="center" valign="middle" width="37%"><a href="05-group-policy-account-lockout/screenshots/72-unlock-hkim-account-click-apply.png"><img src="05-group-policy-account-lockout/screenshots/72-unlock-hkim-account-click-apply.png" width="100%" alt="Hana Kim’s Account tab shows Unlock account checked and Apply highlighted."></a></td>
-    <td align="center" valign="middle" width="63%"><a href="05-group-policy-account-lockout/screenshots/74-hkim-welcome-after-unlock.png"><img src="05-group-policy-account-lockout/screenshots/74-hkim-welcome-after-unlock.png" width="100%" alt="Windows displays the Welcome screen for Hana Kim after the manual unlock."></a></td>
+    <td align="center" valign="middle" width="63%"><a href="05-group-policy-account-lockout/screenshots/76-hkim-whoami-sign-in.png"><img src="05-group-policy-account-lockout/screenshots/76-hkim-whoami-sign-in.png" width="100%" alt="After the unlock, whoami returns corp\hkim on the Windows 11 client."></a></td>
   </tr>
 </table>
 
 ### 06. [SMB File Shares & NTFS Permissions ➔](06-smb-ntfs-permissions/README.md)
 
-\- Created **five departmental SMB shares** using AGDLP and department-specific NTFS Modify permissions. Diagnosed a simulated Access Denied error for Finance and restored access by nesting `Finance-Users` in `DL-FS-Finance-Modify` without changing folder permissions.
+\- Created **five departmental SMB shares** using AGDLP. Resolved a simulated Finance access denial by adding `Finance-Users` to `DL-FS-Finance-Modify`, which already had NTFS Modify permission on the folder.
 
 <table>
   <tr>
-    <th width="50%">Before: no write access</th>
-    <th width="50%">After: write and delete</th>
+    <th width="50%">Before: no access</th>
+    <th width="50%">After: read, write and delete</th>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="50%"><a href="06-smb-ntfs-permissions/screenshots/60-finance-user-effective-access-before-fix.png"><img src="06-smb-ntfs-permissions/screenshots/60-finance-user-effective-access-before-fix.png" width="100%" alt="Effective Access shows that Lauren Morgan lacks Create files / write data and Delete on the Finance folder."></a></td>
-    <td align="center" valign="middle" width="50%"><a href="06-smb-ntfs-permissions/screenshots/70-finance-user-effective-access-after-fix.png"><img src="06-smb-ntfs-permissions/screenshots/70-finance-user-effective-access-after-fix.png" width="100%" alt="Lauren Morgan gains Create files / write data and Delete. Full control and Change permissions remain unavailable."></a></td>
+    <td align="center" valign="middle" width="50%"><a href="06-smb-ntfs-permissions/screenshots/60-finance-user-effective-access-before-fix.png"><img src="06-smb-ntfs-permissions/screenshots/60-finance-user-effective-access-before-fix.png" width="100%" alt="Effective Access shows that Lauren Morgan has none of the listed permissions on the Finance folder, including List folder / read data."></a></td>
+    <td align="center" valign="middle" width="50%"><a href="06-smb-ntfs-permissions/screenshots/70-finance-user-effective-access-after-fix.png"><img src="06-smb-ntfs-permissions/screenshots/70-finance-user-effective-access-after-fix.png" width="100%" alt="Lauren Morgan can read, write and delete files in Finance. Full control and Change permissions remain unavailable."></a></td>
   </tr>
 </table>
 
-\- Verified Finance file creation, editing and deletion while HR remained restricted from the Finance share.
+\- Created, edited and deleted a file in the Finance share. Verified that the HR account could open the HR share but could not access Finance.
 
 <table>
   <tr>
