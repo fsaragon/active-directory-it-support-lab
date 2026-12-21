@@ -7,7 +7,7 @@ I set up a Windows Server 2022 VM and a Windows 11 Pro VM in VirtualBox for the 
 
 ## Software and hardware
 
-- [Oracle VirtualBox](https://www.virtualbox.org/wiki/Downloads)
+- [Oracle VirtualBox](https://www.oracle.com/virtualization/technologies/vm/downloads/virtualbox-downloads.html)
 - 64-bit Intel or AMD host with virtualization enabled and enough free space for both virtual disks
 - [Windows Server 2022 Evaluation ISO](https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022) and [Windows 11 x64 ISO](https://www.microsoft.com/en-us/software-download/windows11) with a valid Pro license
 - Lab-only passwords and security answers
@@ -46,11 +46,11 @@ I recommend 24 GB of host RAM to run both VMs alongside other applications.
 
    ![DC01 virtual hard disk size](./screenshots/03-dc01-hard-disk.png)
 
-4. In **Details**, verify the memory, CPU count and mounted server ISO.
+4. Select **Finish**. In **Details**, verify the memory, CPU count and mounted server ISO. Confirm **Adapter 1** shows **NAT**.
 
    ![DC01 virtual machine summary](./screenshots/04-dc01-vm-summary.png)
 
-The VirtualBox VM name and Windows hostname are separate settings.
+The VirtualBox name and Windows hostname are separate. Set the server hostname in Lab 01.
 
 ## Step 2: Install Windows Server 2022 with Desktop Experience
 
@@ -123,7 +123,7 @@ The VirtualBox VM name and Windows hostname are separate settings.
 
    ![WIN11-CLIENT01 virtual hard disk size](./screenshots/15-win11-hard-disk.png)
 
-4. In **Details**, verify TPM 2.0, EFI, Secure Boot, the Windows 11 ISO and the virtual disk size.
+4. Select **Finish**. In **Details**, verify TPM 2.0, EFI, Secure Boot, the Windows 11 ISO and the disk size. Confirm **Adapter 1** shows **NAT**.
 
    ![WIN11-CLIENT01 virtual machine summary](./screenshots/16-win11-vm-summary.png)
 
@@ -165,7 +165,7 @@ The VirtualBox VM name and Windows hostname are separate settings.
 
    ![Windows 11 sign-in options selected](./screenshots/23-win11-sign-in-options.png)
 
-4. Select **Domain join instead** to create a local account.
+4. Select **Domain join instead** to create a local account. The workstation joins `corp.local` in Lab 04.
 
    ![Windows 11 Domain join instead option selected](./screenshots/24-win11-domain-join-instead.png)
 
@@ -183,7 +183,7 @@ Use `.\localadmin` to sign in to the local account after joining the domain.
 
 ## Step 7: Verify the Windows 11 edition and version
 
-In **Settings > System > About**, verify **Windows 11 Pro** under **Windows specifications**. This VM runs version `25H2`, build `26200.8037`.
+In **Settings > System > About**, confirm that `localadmin` is a local account and **Edition** shows **Windows 11 Pro**. This VM runs version `25H2`, build `26200.8037`.
 
 ![Windows 11 Pro 25H2 and local account confirmed](./screenshots/29-windows-11-pro-confirmed.png)
 

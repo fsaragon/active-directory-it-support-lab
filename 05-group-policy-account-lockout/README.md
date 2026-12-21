@@ -39,11 +39,11 @@ The lockout test runs on `WIN11-CLIENT01` as `CORP\hkim`. The unlock runs in ADU
 
    ![Account lockout policy settings before change](./screenshots/63-account-lockout-policy-settings-before-change.png)
 
-3. Open **Account lockout threshold**, enable **Define this policy setting** and set the threshold to `3` invalid attempts.
+3. Open **Account lockout threshold**, enable **Define this policy setting** and set the threshold to `3` invalid attempts. Select **OK**.
 
    ![Set account lockout threshold to 3](./screenshots/64-set-account-lockout-threshold-to-3.png)
 
-4. Accept the suggested 30-minute lockout duration and counter reset interval.
+4. In **Suggested Value Changes**, confirm both settings are **30 minutes** and select **OK**.
 
    ![Suggested lockout duration settings](./screenshots/65-suggested-lockout-duration-settings.png)
 
@@ -81,7 +81,7 @@ On the client, attempt to sign in as `CORP\hkim` using an incorrect password thr
 
    ![Open hkim properties for unlock](./screenshots/70-open-hkim-properties-for-unlock.png)
 
-2. Select **Account** and verify the account is locked.
+2. On the **Account** tab, check for the lockout message beside **Unlock account**.
 
    ![hkim account locked in ADUC](./screenshots/71-hkim-account-locked-in-aduc.png)
 

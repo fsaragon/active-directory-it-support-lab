@@ -32,7 +32,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
 ## Step 2: Rename the Windows server
 
-1. Start `DC01` and sign in as the local Administrator.
+1. Start `DC01`. In VirtualBox, select **Input > Keyboard > Insert Ctrl-Alt-Del** and sign in as the local Administrator.
 
    ![VirtualBox menu for sending Ctrl-Alt-Del to the server](./screenshots/03-dc01-lock-screen-ctrl-alt-delete.png)
 
@@ -60,7 +60,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
 ## Step 3: Identify and rename the network adapters
 
-1. Open `ncpa.cpl` from **Start**.
+1. Open `ncpa.cpl` from **Start** and confirm that **Network Connections** shows two adapters.
 
    ![Start search showing ncpa.cpl Control Panel item](./screenshots/10-start-search-ncpa.png)
 
@@ -123,6 +123,8 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
    ![Add Roles and Features menu option](./screenshots/20-add-roles-and-features-menu-option.png)
 
+   On **Before you begin**, review the prerequisites and select **Next**.
+
    ![Add Roles and Features Wizard before you begin page](./screenshots/21-add-roles-and-features-before-you-begin.png)
 
 2. Add the AD DS role to `DC01`.
@@ -178,7 +180,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
    ![Additional Options page showing NetBIOS name CORP](./screenshots/30-additional-options-netbios-corp.png)
 
-5. Keep the default database, log and SYSVOL paths.
+5. Keep the default database, log and SYSVOL paths. Review the settings on **Review Options**.
 
 6. Review the warnings under **Prerequisites Check**. The static IP warning mentions IPv4 and IPv6 without naming an adapter. Confirm that `AD-Lab Network` uses `10.1.10.2` and only NAT uses DHCP for IPv4.
 
@@ -220,13 +222,13 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
    ![DNS Forward Lookup Zones showing corp.local and _msdcs.corp.local](./screenshots/38-dns-forward-lookup-zone-corp-local.png)
 
-3. I removed two `DC01` records pointing to the NAT address and set DNS to listen on `10.1.10.2`.
+3. In `corp.local`, verify that the **Host (A)** records for `(same as parent folder)` and `dc01` point to `10.1.10.2`.
 
-   If the NAT address reappears, check these settings on `DC01`.
+   If either name also returns `10.0.2.15`, check DNS registration on `DC01`.
 
    - In `ncpa.cpl`, open **NAT Internet > Properties > IPv4 > Properties > Advanced > DNS**. Clear **Register this connection’s addresses in DNS** if selected.
-   - In **DNS Manager**, check **DC01 > Properties > Interfaces** and **corp.local > Properties > Name Servers** for the unwanted NAT address.
-   - Check the zone again after restarting `DC01`.
+   - In **DNS Manager**, check that **DC01 > Properties > Interfaces** lists only `10.1.10.2` as a listening address. Remove the NAT address from **corp.local > Properties > Name Servers** if listed.
+   - For those two names, remove only **Host (A)** records pointing to `10.0.2.15`. Recheck the zone after restarting `DC01`.
 
 4. After [setting client DNS to `10.1.10.2`](../04-domain-join-remote-desktop/README.md#step-5-correct-dns-and-retest), run `nslookup corp.local` and `nslookup dc01.corp.local` on `WIN11-CLIENT01`. Verify that both names resolve to `10.1.10.2`.
 
