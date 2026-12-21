@@ -66,7 +66,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
 1. Search for `ncpa.cpl` from **Start** and open the matching Control Panel item.
 
-   ![Start search showing ncpa.cpl Control Panel item](./screenshots/10-run-ncpa-command.png)
+   ![Start search showing ncpa.cpl Control Panel item](./screenshots/10-start-search-ncpa.png)
 
 2. Confirm that two adapters appear in **Network Connections**.
 
@@ -91,7 +91,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
    | Ethernet (NAT) | `10.0.2.15` | `10.0.2.2` |
    | Ethernet 2 (Internal Network) | `169.254.9.79` | None |
 
-   Windows uses an APIPA address (`169.254.x.x`) when DHCP fails. To confirm which adapter is which, match the MAC addresses from `ipconfig /all` to the VirtualBox settings.
+   Windows uses an APIPA address (`169.254.x.x`) when DHCP fails. To identify an adapter by its MAC address, run `ipconfig /all` and compare **Physical Address** with the VirtualBox settings.
 
 5. Return to **Network Connections**, right-click the NAT adapter (`Ethernet` in my lab), and select **Rename**.
 
@@ -202,7 +202,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
    ![Prerequisites check passed with warnings about cryptography, IP addressing and DNS delegation](./screenshots/31-prerequisites-check-passed.png)
 
-   The checks passed with warnings, including one that an adapter lacked static IP addresses. The warning did not name the adapter; in this lab, the NAT adapter used DHCP.
+   The prerequisite checks passed. One warning said that at least one adapter lacked static addressing and mentioned both IPv4 and IPv6. The wizard did not identify the adapter.
 
    Wait for DC01 to restart automatically.
 
@@ -224,7 +224,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
    ![Tools menu showing Active Directory Users and Computers](./screenshots/35-tools-active-directory-users-and-computers.png)
 
-5. In `corp.local > Domain Controllers`, verify that **DC Type** shows **GC** (Global Catalog) for `DC01`.
+5. Open `corp.local > Domain Controllers`. Follow the `DC01` row across to the **DC Type** column and confirm it shows **GC** (Global Catalog).
 
    ![Active Directory Users and Computers showing DC01 as a Global Catalog](./screenshots/36-aduc-domain-controllers-dc01.png)
 
@@ -240,23 +240,30 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
    ![DNS Forward Lookup Zones showing corp.local and _msdcs.corp.local](./screenshots/38-dns-forward-lookup-zone-corp-local.png)
 
-3. I found two static DNS records for `DC01` pointing to its NAT adapter, even though DNS registration was already disabled on that adapter. I removed those records and configured DNS to listen on the internal IP. After restarting DC01, I confirmed the records didn’t return. From Windows 11, both `corp.local` and `dc01.corp.local` resolved to `10.1.10.2`.
+3. Two DNS records for `DC01` pointed to the NAT address. I removed the stale records and configured DNS to listen on the internal address, `10.1.10.2`.
 
-   The Windows 11 client setup is covered later in [Lab 04, Steps 2–3](../04-domain-join-remote-desktop/README.md). Connect the client first to repeat this check.
+   If the NAT address reappears, check the DNS registration and server settings on `DC01`.
 
-   ![Client nslookup returning only 10.1.10.2](./screenshots/44-client-nslookup-after-fix.png)
+   - In `ncpa.cpl`, open **NAT Internet > Properties > IPv4 > Properties > Advanced > DNS**. Clear **Register this connection’s addresses in DNS** if selected.
+   - In **DNS Manager**, check **DC01 > Properties > Interfaces** and **corp.local > Properties > Name Servers** for the unwanted NAT address.
+   - Check the zone again after restarting `DC01`.
+
+4. Run the forward lookups on `WIN11-CLIENT01` during [Lab 04, Step 5](../04-domain-join-remote-desktop/README.md#step-5-correct-dns-and-retest), after setting client DNS to `10.1.10.2`. Both `corp.local` and `dc01.corp.local` should resolve to that address.
+
+   ![After a DNS cache flush, both corp.local and dc01.corp.local resolve to 10.1.10.2](./screenshots/44-client-nslookup-after-fix.png)
 
 ---
 
 ## Results
 
 - Verified DC01 as the first domain controller and Global Catalog for `corp.local`.
-- Verified DNS records after restarting DC01 and confirmed successful client name resolution to `10.1.10.2`.
+- Verified that `corp.local` and `dc01.corp.local` both resolved to `10.1.10.2`.
 
 ## References
 
 - [Install AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-)
 - [DNS client settings](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/best-practices-for-dns-client-settings)
+- [DNS registration on multihomed domain controllers](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/unwanted-nic-registered-dns-mulithomed-dc)
 - [VirtualBox networking](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/networkingdetails.html)
 
 [Next: Active Directory Users, Groups & OUs ➔](../02-active-directory-users-groups/README.md)

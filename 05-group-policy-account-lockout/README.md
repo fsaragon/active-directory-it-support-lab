@@ -103,9 +103,11 @@ On the client, attempt to sign in as `CORP\hkim` using an incorrect password thr
 
    ![hkim welcome after unlock](./screenshots/74-hkim-welcome-after-unlock.png)
 
-   Once the desktop loads, run `whoami` in Command Prompt to confirm `corp\hkim`.
+   ![Windows 11 desktop after sign-in](./screenshots/75-hkim-desktop-after-unlock.png)
 
-   ![hkim desktop after unlock](./screenshots/75-hkim-desktop-after-unlock.png)
+   Once the desktop loads, run `whoami` in Command Prompt to verify the signed-in account.
+
+   ![The whoami command returns corp\hkim after the unlock](./screenshots/76-hkim-whoami-sign-in.png)
 
 Investigate repeated lockouts before unlocking again. Restore the previous policy after testing if needed.
 
@@ -113,9 +115,8 @@ Investigate repeated lockouts before unlocking again. Restore the previous polic
 
 ## Results
 
-- Verified account lockout after three failed attempts, unlocked the account in ADUC and confirmed successful sign-in as `corp\hkim` using `whoami`.
-
-![whoami sign-in check](./screenshots/76-hkim-whoami-sign-in.png)
+- Configured a three-attempt lockout threshold, reproduced the lockout and unlocked Hana Kim’s account in ADUC.
+- Confirmed the recovered session belonged to `corp\hkim` using `whoami`.
 
 ## References
 

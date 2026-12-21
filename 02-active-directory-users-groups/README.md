@@ -124,9 +124,11 @@ corp.local
 
    ![Create HR-Users group dialog](./screenshots/20-create-hr-users-group-dialog.png)
 
-3. Repeat for `Finance-Users`, `IT-Users`, `Operations-Users` and `Sales-Users`. Verify all five groups are Global security groups.
+3. Repeat for `Finance-Users`, `IT-Users`, `Operations-Users` and `Sales-Users`. Widen the **Name** and **Type** columns to verify all five groups are Global security groups.
 
-   ![Department security groups created](./screenshots/21-department-security-groups-created.png)
+   ![Five departmental groups listed in the Groups OU](./screenshots/21-department-security-groups-created.png)
+
+   The [full group list from Lab 06](../06-smb-ntfs-permissions/screenshots/15-resource-permission-groups-with-descriptions.png) shows the scope of all five `-Users` groups alongside the Domain Local groups created later.
 
 ## Step 4: Assign and verify group membership
 

@@ -54,13 +54,17 @@ The shares are hosted on DC01 under `C:\Shares\Departments`. Apply these permiss
 
    ![Configure DL-FS-Sales-Modify group](./screenshots/12-configure-dl-fs-sales-modify-group.png)
 
-9. Use the matching resource description for each group; for Finance, enter `Grants Modify access to \\DC01\Finance$`.
+9. **Optional.** Create the Domain Local security group `DL-FS-CorpAssets-Read`. I reserved it for a future `\\DC01\CorpAssets$` share.
+
+   ![Creating the optional DL-FS-CorpAssets-Read security group](./screenshots/13-configure-dl-fs-corpassets-read-group.png)
+
+10. Give each department’s resource group the matching description. For Finance, enter `Grants Modify access to \\DC01\Finance$`.
 
     ![Add DL-FS-Finance-Modify description](./screenshots/14-add-dl-fs-finance-modify-description.png)
 
-10. In the **Groups** OU, verify the five `-Users` groups are Global and the departmental `DL-FS-` groups are Domain Local. The optional CorpAssets group can be skipped.
+11. In the **Groups** OU, check the **Type** column. The five `-Users` groups should be Global security groups and the five `-Modify` groups should be Domain Local security groups.
 
-    ![Resource permission groups with descriptions](./screenshots/15-resource-permission-groups-with-descriptions.png)
+    ![ADUC lists the five Global department groups, five Domain Local Modify groups and optional CorpAssets group](./screenshots/15-resource-permission-groups-with-descriptions.png)
 
 ## Step 2: Nest Global groups into resource groups
 
@@ -82,27 +86,21 @@ The shares are hosted on DC01 under `C:\Shares\Departments`. Apply these permiss
 
 5. Select **OK**, then **Apply**. Verify HR-Users is a member of DL-FS-HR-Modify.
 
-   Repeat for IT, Operations and Sales. **Leave `DL-FS-Finance-Modify` empty until Step 7** to reproduce the access issue.
-
    ![HR-Users added to DL-FS-HR-Modify](./screenshots/20-hr-users-added-to-dl-fs-hr-modify.png)
+
+6. Repeat for IT, Operations and Sales. **Leave `DL-FS-Finance-Modify` empty until Step 7** to reproduce the access issue.
 
 ### Optional: CorpAssets resource group
 
-I created `DL-FS-CorpAssets-Read` as a placeholder for future shared resources.
-
-1. Create the Domain Local security group `DL-FS-CorpAssets-Read`.
-
-   ![Configure DL-FS-CorpAssets-Read group](./screenshots/13-configure-dl-fs-corpassets-read-group.png)
-
-2. Open `DL-FS-CorpAssets-Read > Members > Add` and enter all five department Global group names, separated by semicolons.
+1. If you created `DL-FS-CorpAssets-Read` in Step 1, open **Properties > Members > Add** for that group. Enter all five department Global group names, separated by semicolons.
 
    ![Add department groups to CorpAssets Read typed](./screenshots/21-add-department-groups-to-corpassets-read-typed.png)
 
-3. Select **Check Names** and confirm all five resolve.
+2. Select **Check Names** and confirm all five resolve.
 
    ![Department groups CorpAssets Check Names](./screenshots/22-department-groups-corpassets-check-names.png)
 
-4. Select **OK**, then **Apply** and verify the five memberships.
+3. Select **OK**, then **Apply** and verify the five memberships.
 
    ![Department groups added to CorpAssets Read](./screenshots/23-department-groups-added-to-corpassets-read.png)
 
@@ -271,7 +269,7 @@ I created `DL-FS-CorpAssets-Read` as a placeholder for future shared resources.
    whoami /groups | findstr /i "Finance"
    ```
    
-   The client output shows `corp\lmorgan` and `CORP\Finance-Users`, but not the Domain Local group. Client group output alone does not establish server-side access. Check the resource group in ADUC.
+   The output identifies `corp\lmorgan` as a member of `CORP\Finance-Users`. The resource group `DL-FS-Finance-Modify` is missing from the list. Check its membership in ADUC.
 
    ![Finance user identity and group membership verified](./screenshots/58-finance-user-identity-and-group-membership-verified.png)
 
@@ -282,9 +280,9 @@ I created `DL-FS-CorpAssets-Read` as a placeholder for future shared resources.
 
    ![Select Finance user for Effective Access](./screenshots/59-select-finance-user-for-effective-access.png)
 
-7. Effective Access shows that Lauren Morgan lacks the required create, write and delete permissions.
+7. **Effective Access** shows a red X for every permission on the Finance folder. Lauren Morgan cannot list its contents or read, create or delete files.
 
-   ![Finance user Effective Access before fix](./screenshots/60-finance-user-effective-access-before-fix.png)
+   ![All 14 permissions show a red X for Lauren Morgan on the Finance folder](./screenshots/60-finance-user-effective-access-before-fix.png)
 
 ## Step 7: Correct the missing Finance group nesting
 
@@ -292,19 +290,19 @@ I created `DL-FS-CorpAssets-Read` as a placeholder for future shared resources.
 
    ![DL-FS-Finance-Modify members before fix](./screenshots/61-dl-fs-finance-modify-members-before-fix.png)
 
-2. Select **Add**, enter `Finance-Users`, select **Check Names** and confirm the resolved group.
+2. Select **Add** and enter `Finance-Users`.
 
    ![Enter Finance-Users for group nesting](./screenshots/62-enter-finance-users-for-group-nesting.png)
 
-3. Select **OK**, then **Apply**. Verify Finance-Users is now a member. Leave the existing Finance folder ACL unchanged.
+3. Select **Check Names**, confirm the resolved group and select **OK**. In the **Members** tab, verify that `Finance-Users` appears and select **Apply**.
 
-   ![Finance-Users added to DL-FS-Finance-Modify](./screenshots/63-finance-users-added-to-dl-fs-finance-modify.png)
+   ![Finance-Users appears in the Members list for DL-FS-Finance-Modify with Apply highlighted](./screenshots/63-finance-users-added-to-dl-fs-finance-modify.png)
 
 ## Step 8: Verify restored Finance access
 
 Sign out of `WIN11-CLIENT01` and sign back in as `CORP\lmorgan` to refresh group membership.
 
-1. As Finance, open Run and enter the same UNC path `\\DC01\Finance$` and select **OK**.
+1. Open **Run**, enter `\\DC01\Finance$` and select **OK**.
 
    ![Enter Finance share path after fix](./screenshots/64-enter-finance-share-path-after-fix.png)
 
@@ -330,11 +328,11 @@ Sign out of `WIN11-CLIENT01` and sign back in as `CORP\lmorgan` to refresh group
 
 6. On DC01, repeat **Effective Access** for Lauren Morgan. Compare the rows with the results in Step 6.
 
-   - **Create files / write data** and **Delete** now show green checks.
+   - **List folder / read data**, **Create files / write data** and **Delete** now show green checks.
    - **Delete subfolders and files** still shows a red X. The Finance user could still delete the test file.
    - **Change permissions** and **Take ownership** remain unavailable.
 
-   ![Finance user Effective Access after fix](./screenshots/70-finance-user-effective-access-after-fix.png)
+   ![Lauren Morgan can read, write and delete files, while Full control and Change permissions remain unavailable](./screenshots/70-finance-user-effective-access-after-fix.png)
 
 ## Step 9: Test cross-department access
 
@@ -350,7 +348,7 @@ Sign out of `WIN11-CLIENT01` and sign back in as `CORP\lmorgan` to refresh group
 
    ![HR user authorized share access](./screenshots/73-hr-user-authorized-share-access.png)
 
-4. While still signed in as HR, open Run, enter `\\DC01\Finance$` and select **OK**.
+4. While signed in as `CORP\hkim`, open **Run**, enter `\\DC01\Finance$` and select **OK**.
 
    ![Enter Finance share path as HR user](./screenshots/74-enter-finance-share-path-as-hr-user.png)
 
@@ -365,13 +363,23 @@ Run these checks in Windows PowerShell on `DC01`.
 1. Verify each Domain Local group contains its matching Global group.
 
    ```powershell
-   $departments = 'HR','Finance','IT','Operations','Sales'
-   $departments | ForEach-Object {
-       $group = "DL-FS-${_}-Modify"
-       $members = Get-ADGroupMember -Identity $group -ErrorAction Stop
-       [pscustomobject]@{
+   $groups = @(
+       "DL-FS-HR-Modify",
+       "DL-FS-Finance-Modify",
+       "DL-FS-IT-Modify",
+       "DL-FS-Operations-Modify",
+       "DL-FS-Sales-Modify"
+   )
+
+   $groups | ForEach-Object {
+       $group = $_
+
+       [PSCustomObject]@{
            PermissionGroup = $group
-           NestedGroup = $members.SamAccountName -join ', '
+           NestedGroup = (
+               Get-ADGroupMember -Identity $group |
+               Select-Object -ExpandProperty SamAccountName
+           ) -join ", "
        }
    } | Format-Table -AutoSize
    ```
@@ -381,19 +389,33 @@ Run these checks in Windows PowerShell on `DC01`.
 2. Use `Get-SmbShareAccess` to verify the five shares each grant Administrators Full and Authenticated Users Change. Everyone should be absent.
 
    ```powershell
-   $shares = 'HR$','Finance$','IT$','Operations$','Sales$'
+   $shares = @(
+       "HR$",
+       "Finance$",
+       "IT$",
+       "Operations$",
+       "Sales$"
+   )
+
    $shares | ForEach-Object {
-       Get-SmbShareAccess -Name $_ -ErrorAction Stop
-   } |
-       Sort-Object Name,AccountName |
-       Format-Table Name,AccountName,AccessRight,AccessControlType -AutoSize
+       $share = $_
+
+       Get-SmbShareAccess -Name $share | ForEach-Object {
+           [PSCustomObject]@{
+               Share   = $share
+               Account = $_.AccountName
+               Access  = $_.AccessRight
+               Type    = $_.AccessControlType
+           }
+       }
+   } | Sort-Object Share, Account | Format-Table -AutoSize
    ```
 
-   Each share should have two Allow entries, for a total of ten.
+   Check the **Share**, **Account**, **Access** and **Type** columns. Each share should have two Allow entries, for a total of ten.
 
    ![Five department share permissions verified](./screenshots/77-five-department-share-permissions-verified.png)
 
-3. Use `Get-Acl` to verify each department folder has the matching explicit Allow Modify entry (shown as Modify, Synchronize; IsInherited False).
+3. Use `Get-Acl` to check the entry for each department’s Modify group. Look for `Modify, Synchronize` under **Rights**, `False` under **Inherited** and `Allow` under **Type**.
 
    ```powershell
    $folders = 'HR','Finance','IT','Operations','Sales'
@@ -430,11 +452,11 @@ Run these checks in Windows PowerShell on `DC01`.
 |---|---|
 | Finance before fix | Access Denied |
 | Root cause | Missing Finance-Users membership in DL-FS-Finance-Modify |
-| Resolution | Restored nesting and refreshed the user session; ACL unchanged |
+| Resolution | Added `Finance-Users` to the group that already had NTFS Modify access, then signed back in |
 | Finance after fix | Open, create, edit, save and delete succeeded |
-| HR | HR allowed; Finance denied |
+| HR after the fix | Opened the HR share and received Access Denied on the Finance share |
 
-I tested file access using Finance and HR accounts and verified group nesting, SMB permissions and NTFS entries across all five departments using PowerShell.
+PowerShell confirmed the expected group nesting, SMB permissions and explicit NTFS Modify entries across all five departments.
 
 ## References
 
