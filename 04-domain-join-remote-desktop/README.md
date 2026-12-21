@@ -1,6 +1,6 @@
 # Lab 04: Windows Domain Join & Remote Desktop
 
-Incorrect DNS settings prevented the Windows 11 workstation from joining `corp.local` during a simulated failure. After correcting the DNS configuration, I joined the workstation to the domain, verified user sign-in and configured Remote Desktop access for the IT security group.
+I corrected a simulated DNS failure that prevented `WIN11-CLIENT01` from joining `corp.local`, verified domain sign-in and configured Remote Desktop access for `IT-Users`.
 
 ## Client configuration
 
@@ -22,9 +22,9 @@ Incorrect DNS settings prevented the Windows 11 workstation from joining `corp.l
 
    ![DC01 uses 10.1.10.2 on AD-Lab and lists the loopback addresses for DNS](./screenshots/02-dc01-ad-lab-ipconfig-verification.png)
 
-2. Verify that **AD-Lab Network** has the IPv4 address `10.1.10.2`. I initially set DC01’s preferred DNS server to `10.1.10.2`. After promotion, DC01 used the loopback addresses `::1` and `127.0.0.1` to query its own DNS service. The workstation reaches that service at `10.1.10.2`.
+2. Verify that **AD-Lab Network** uses `10.1.10.2`. After promotion, `DC01` used loopback (`::1` and `127.0.0.1`) for its own DNS queries. Clients use `10.1.10.2`.
 
-3. On `DC01`, run `nslookup corp.local` and `nslookup dc01.corp.local`. Both names should resolve to `10.1.10.2`. If either lookup returns the NAT address, review [Lab 01, Step 8](../01-domain-controller-dns/README.md#step-8-configure-and-verify-dns).
+3. Run `nslookup corp.local` and `nslookup dc01.corp.local`. Both should return `10.1.10.2`. If either returns the NAT address, check [DNS registration on DC01](../01-domain-controller-dns/README.md#step-8-configure-and-verify-dns).
 
 ## Step 2: Connect the client to AD-Lab
 
@@ -32,29 +32,27 @@ Incorrect DNS settings prevented the Windows 11 workstation from joining `corp.l
 
    ![WIN11 client powered off before network check](./screenshots/05-win11-client-powered-off-before-network-check.png)
 
-2. Open **Network > Adapter 1**. Confirm the initial attachment is NAT.
+2. Under **Network > Adapter 1**, change **Attached to** from **NAT** to **Internal Network**.
 
    ![WIN11 network adapter using NAT from initial VM setup](./screenshots/06-win11-network-adapter-nat-before-ad-lab-change.png)
 
-3. Change **Attached to** to **Internal Network**.
-
    ![WIN11 select internal network dropdown](./screenshots/07-win11-select-internal-network-dropdown.png)
 
-4. Set **Name** to `AD-Lab`, then confirm **Enable Network Adapter** and **Virtual Cable Connected** are both checked. Select **OK**.
+3. Set **Name** to `AD-Lab`. Keep **Enable Network Adapter** and **Virtual Cable Connected** checked.
 
    ![WIN11 network adapter connected to AD-Lab internal network](./screenshots/08-win11-network-adapter-ad-lab-after-change.png)
 
 ## Step 3: Configure the client IPv4 settings
 
-1. Sign in as `localadmin` and run `ipconfig /all` in Command Prompt. Before I assigned a static IP, Windows gave the client a `169.254.x.x` address.
+1. Sign in as `localadmin` and run `ipconfig /all`. The client initially had a self-assigned `169.254.x.x` address.
 
    ![WIN11 ipconfig before static IP](./screenshots/09-win11-ipconfig-before-static-ip.png)
 
-2. Open **Command Prompt**, type `ncpa.cpl` and press Enter.
+2. Run `ncpa.cpl`.
 
    ![WIN11 open network connections command](./screenshots/10-win11-open-network-connections-command.png)
 
-3. Right-click **Ethernet** and select **Properties**.
+3. Open **Ethernet > Properties**.
 
    ![WIN11 Ethernet properties menu](./screenshots/11-win11-ethernet-properties-menu.png)
 
@@ -62,7 +60,7 @@ Incorrect DNS settings prevented the Windows 11 workstation from joining `corp.l
 
    ![WIN11 select IPv4 properties](./screenshots/12-win11-select-ipv4-properties.png)
 
-5. Set the static IP from the table and use `8.8.8.8` for the simulated DNS failure. Select **OK**, then **Close**.
+5. Set the IP address to `10.1.10.3` and the subnet mask to `255.255.255.0`. Use `8.8.8.8` as the preferred DNS server to reproduce the failure.
 
    ![WIN11 static IP wrong DNS 8888](./screenshots/13-win11-static-ip-wrong-dns-8888.png)
 
@@ -74,17 +72,17 @@ Incorrect DNS settings prevented the Windows 11 workstation from joining `corp.l
 
 ## Step 4: Reproduce the DNS and domain join failure
 
-1. Run `nslookup corp.local`. Expect the query to fail with the incorrect DNS configuration.
+1. Run `nslookup corp.local`.
 
    ![nslookup corp.local fails wrong DNS](./screenshots/15-nslookup-corp-local-fails-wrong-dns.png)
 
-2. Run `nslookup dc01.corp.local`. This query should also fail; the internal network may not reach the public DNS server.
+2. Run `nslookup dc01.corp.local`. Both lookups should fail.
 
    ![nslookup dc01.corp.local fails wrong DNS](./screenshots/16-nslookup-dc01-corp-local-fails-wrong-dns.png)
 
 ### Attempt the domain join
 
-1. On the client, open **Command Prompt**, type `sysdm.cpl` and press Enter.
+1. Run `sysdm.cpl` on the client.
 
    ![WIN11 open system properties command](./screenshots/17-win11-open-system-properties-command.png)
 
@@ -92,27 +90,27 @@ Incorrect DNS settings prevented the Windows 11 workstation from joining `corp.l
 
    ![WIN11 computer name before domain join](./screenshots/18-win11-computer-name-before-domain-join.png)
 
-3. Under **Member of**, select **Domain**, enter `corp.local` and select **OK**.
+3. Under **Member of**, select **Domain** and enter `corp.local`.
 
    ![Enter corp.local domain with wrong DNS](./screenshots/19-enter-corp-local-domain-with-wrong-dns.png)
 
-4. Verify Windows reports that an Active Directory domain controller cannot be contacted. Select **OK** to dismiss the error.
+4. Verify that Windows reports it cannot contact a domain controller for `corp.local`.
 
    ![Domain join failure DNS error](./screenshots/20-domain-join-failure-dns-error.png)
 
-**Diagnosis:** The client could not locate the domain controller because it was using the wrong DNS server.
+The client was querying a public DNS server (`8.8.8.8`) for a private domain. It needed the internal DNS server on `DC01`.
 
 ## Step 5: Correct DNS and retest
 
-1. Return to Ethernet IPv4 properties. Set preferred DNS to `10.1.10.2` and leave alternate DNS blank. Apply the change without altering the static IP.
+1. In Ethernet IPv4 properties, change preferred DNS to `10.1.10.2`. Leave alternate DNS blank and keep the static IP.
 
    ![WIN11 DNS corrected to DC01](./screenshots/21-win11-dns-corrected-to-dc01.png)
 
-2. Run `ipconfig /all` and verify the corrected DNS address.
+2. Verify the DNS change with `ipconfig /all`.
 
    ![WIN11 ipconfig shows correct DNS](./screenshots/22-win11-ipconfig-shows-correct-dns.png)
 
-3. On `WIN11-CLIENT01`, run these commands in PowerShell or Command Prompt. The **Server** line identifies the DNS resolver. Check that both answers return `10.1.10.2`.
+3. On `WIN11-CLIENT01`, flush the DNS cache and repeat both lookups. Both names should resolve to `10.1.10.2`.
 
    ```cmd
    ipconfig /flushdns
@@ -122,7 +120,7 @@ Incorrect DNS settings prevented the Windows 11 workstation from joining `corp.l
 
    ![PowerShell shows both names resolving to 10.1.10.2 after the DNS correction](../01-domain-controller-dns/screenshots/44-client-nslookup-after-fix.png)
 
-4. If both names resolve but the domain join still fails, check connectivity with `ping /4 dc01.corp.local`. If the requests time out, check the network connection and ICMP rules.
+4. If the join still fails after both names resolve, run `ping /4 dc01.corp.local`. For timeouts, check network connectivity and ICMP rules.
 
 ## Step 6: Join the domain
 
@@ -130,53 +128,47 @@ Incorrect DNS settings prevented the Windows 11 workstation from joining `corp.l
 
    ![WIN11 open system properties click Change](./screenshots/26-win11-open-system-properties-click-change.png)
 
-2. Select **Domain**, enter `corp.local` and select **OK**.
+2. Select **Domain** and enter `corp.local`.
 
    ![Enter corp.local domain after DNS fix](./screenshots/27-enter-corp-local-domain-after-dns-fix.png)
 
-3. Enter authorized domain credentials when prompted.
+3. Enter credentials for an account authorized to join the computer to the domain.
 
    ![Domain join credentials after DNS fix](./screenshots/28-domain-join-credentials-after-dns-fix.png)
 
-4. Confirm the welcome message for `corp.local` and select **OK**.
+4. Verify the welcome message for `corp.local`.
 
    ![Domain join success message](./screenshots/29-domain-join-success-message.png)
 
-5. Select **OK** on the restart prompt.
+5. Restart `WIN11-CLIENT01` to complete the join.
 
    ![Restart required after domain join](./screenshots/30-restart-required-after-domain-join.png)
-
-   Select **Restart Now** to complete the join.
 
    ![Restart now prompt after domain join](./screenshots/31-restart-now-prompt-after-domain-join.png)
 
 ## Step 7: Verify domain authentication
 
-1. At the sign-in screen, select **Other user** if necessary and sign in as `CORP\hkim` using the current lab password. Complete a required password change if prompted.
+1. Select **Other user** and sign in as `CORP\hkim`. Change the password if prompted.
 
    ![Domain user sign-in hkim](./screenshots/32-domain-user-sign-in-hkim.png)
-
-2. Wait for the domain profile to load and the Windows desktop to appear.
 
    ![Domain user welcome hkim](./screenshots/33-domain-user-welcome-hkim.png)
 
    ![Domain user desktop hkim](./screenshots/34-domain-user-desktop-hkim.png)
 
-3. Open Command Prompt and run `whoami`. Expect `corp\hkim`.
+2. In Command Prompt, verify that `whoami` returns `corp\hkim`.
 
    ![whoami domain user verification](./screenshots/35-whoami-domain-user-verification.png)
 
-4. Run `hostname`. Expect `WIN11-CLIENT01`.
+3. Verify that `hostname` returns `WIN11-CLIENT01`.
 
    ![hostname WIN11-CLIENT01 verification](./screenshots/36-hostname-win11-client01-verification.png)
 
-5. Run `systeminfo`.
+4. Run `systeminfo` and check the domain (`corp.local`) and logon server (`DC01`).
 
    ![systeminfo command start](./screenshots/37-systeminfo-command-start.png)
 
    ![systeminfo domain verification](./screenshots/38-systeminfo-domain-verification.png)
-
-Confirm the domain is `corp.local` and the logon server is `DC01`.
 
 ## Step 8: Verify the computer object
 
@@ -192,49 +184,41 @@ Confirm the domain is `corp.local` and the logon server is `DC01`.
 
 ## Step 9: Enable Remote Desktop
 
-1. On `WIN11-CLIENT01`, stay signed in as Hana Kim. Right-click **Start** and select **Settings**.
+1. On `WIN11-CLIENT01`, stay signed in as Hana Kim and open **Settings**.
 
    ![Right-click Start open Settings menu](./screenshots/41-right-click-start-open-settings-menu.png)
 
-2. Open **System > Remote Desktop**.
+2. Under **System > Remote Desktop**, turn on **Remote Desktop**.
 
    ![System settings click Remote Desktop](./screenshots/42-system-settings-click-remote-desktop.png)
 
-3. Turn on **Remote Desktop**.
-
    ![Remote Desktop off before enable](./screenshots/43-remote-desktop-off-before-enable.png)
 
-4. Enter authorized administrator credentials at the User Account Control (UAC) prompt to enable Remote Desktop.
+3. Enter administrator credentials at the User Account Control (UAC) prompt and confirm the change.
 
    ![UAC admin credentials enable Remote Desktop](./screenshots/44-uac-admin-credentials-enable-remote-desktop.png)
 
-5. Select **Confirm** when prompted to enable Remote Desktop.
-
    ![Confirm enable Remote Desktop](./screenshots/45-confirm-enable-remote-desktop.png)
 
-6. Open **Remote Desktop users**.
+4. Open **Remote Desktop users**.
 
    ![Remote Desktop enabled click users](./screenshots/46-remote-desktop-enabled-click-users.png)
 
 ## Step 10: Authorize the IT security group
 
-1. Select **Add** in Remote Desktop Users.
+1. Select **Add** and approve the UAC prompt with administrator credentials.
 
    ![Remote Desktop Users click Add](./screenshots/47-remote-desktop-users-click-add.png)
 
-2. Approve the UAC prompt with administrator credentials if prompted.
-
    ![UAC admin credentials Remote Desktop Users](./screenshots/48-uac-admin-credentials-remote-desktop-users.png)
 
-3. Confirm **From this location** shows `corp.local`. Enter `CORP\IT-Users` and select **Check Names**.
+2. With `corp.local` selected, enter `CORP\IT-Users` and select **Check Names**.
 
    ![Enter IT-Users click Check Names](./screenshots/49-enter-it-users-click-check-names.png)
 
-   Confirm the resolved domain group and select **OK**.
-
    ![Windows resolves the IT-Users group name in corp.local](./screenshots/50-it-users-name-resolved.png)
 
-4. Verify `CORP\IT-Users` appears in the Remote Desktop Users list. Confirm the dialog.
+3. Save the change and verify `CORP\IT-Users` appears in **Remote Desktop Users**.
 
    ![IT-Users added to Remote Desktop Users](./screenshots/51-it-users-added-to-remote-desktop-users.png)
 
@@ -244,23 +228,21 @@ Confirm the domain is `corp.local` and the logon server is `DC01`.
 
    ![Open Remote Desktop Connection from DC01](./screenshots/52-open-remote-desktop-connection-from-dc01.png)
 
-2. Enter `WIN11-CLIENT01.corp.local` as the computer and select **Connect**.
+2. Connect to `WIN11-CLIENT01.corp.local`.
 
    ![Enter WIN11-CLIENT01 RDP target](./screenshots/53-enter-win11-client01-rdp-target.png)
 
-3. Authenticate as `CORP\Administrator` using the lab password.
+3. Sign in as `CORP\Administrator`.
 
    ![RDP admin credentials entered](./screenshots/54-rdp-admin-credentials-entered.png)
 
-4. Review the session warning before continuing. RDP may disconnect the signed-in user.
+4. Review the session warning. Continuing may disconnect the current user.
 
    ![RDP another user signed in warning](./screenshots/55-rdp-another-user-signed-in-warning.png)
 
-5. Verify the remote desktop loads.
-
    ![RDP session established WIN11-CLIENT01](./screenshots/56-rdp-session-established-win11-client01.png)
 
-6. Inside the RDP session, open Command Prompt and run:
+5. In the remote session, run both commands in Command Prompt.
    
    ```cmd
    whoami
@@ -271,25 +253,23 @@ Confirm the domain is `corp.local` and the logon server is `DC01`.
 
    ![RDP whoami hostname verification](./screenshots/57-rdp-whoami-hostname-verification.png)
 
-7. Disconnect the session and confirm when prompted.
+6. Disconnect the RDP session.
 
    ![RDP disconnect confirmation](./screenshots/58-rdp-disconnect-confirmation.png)
 
 ## Step 12: Move the computer into Workstations
 
-1. On `DC01`, open ADUC and locate `WIN11-CLIENT01` in **Computers**.
+1. On `DC01`, locate `WIN11-CLIENT01` in **ADUC > Computers**.
 
    ![WIN11-CLIENT01 in Computers container before move](./screenshots/59-win11-client01-in-computers-container-before-move.png)
 
-2. Right-click `WIN11-CLIENT01` and select **Move**.
+2. Right-click `WIN11-CLIENT01`, select **Move** and choose `Company > Workstations`.
 
    ![Move WIN11-CLIENT01 menu](./screenshots/60-move-win11-client01-menu.png)
 
-3. Select `Company > Workstations` and confirm.
-
    ![Select Workstations move destination](./screenshots/61-select-workstations-move-destination.png)
 
-4. Verify the computer appears in the destination OU.
+3. Verify `WIN11-CLIENT01` appears in the Workstations OU.
 
    ![WIN11-CLIENT01 moved to Workstations OU](./screenshots/62-win11-client01-moved-to-workstations-ou.png)
 

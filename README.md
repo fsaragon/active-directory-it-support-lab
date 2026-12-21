@@ -2,17 +2,12 @@
 
 I built an Active Directory environment using Windows Server 2022 and Windows 11 Pro in Oracle VirtualBox to simulate IT support operations across five departments.
 
-The lab series covers:
-
 | Topic | Skills & Technologies |
 |---|---|
 | Active Directory Administration | Domain controller deployment, DNS configuration, OUs, security groups |
 | Account Management | PowerShell user provisioning, password resets, account unlocks, disabling accounts |
 | Desktop Support | Domain join, DNS troubleshooting, Remote Desktop (RDP) |
 | Access Control | Group Policy (account lockout), AGDLP, SMB shares, NTFS permissions, file access troubleshooting |
-
-> [!NOTE]
-> **Click any lab title below** for step-by-step instructions, annotated screenshots and verification results.
 
 ---
 
