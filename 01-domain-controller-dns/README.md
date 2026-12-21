@@ -218,19 +218,21 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
    ![Tools menu showing DNS Manager](./screenshots/37-tools-dns-manager.png)
 
-2. In **DNS Manager**, expand **DC01 > Forward Lookup Zones** and confirm that `_msdcs.corp.local` and `corp.local` exist.
+2. Expand **DC01 > Forward Lookup Zones** and verify that `_msdcs.corp.local` and `corp.local` exist.
 
    ![DNS Forward Lookup Zones showing corp.local and _msdcs.corp.local](./screenshots/38-dns-forward-lookup-zone-corp-local.png)
 
-3. In `corp.local`, verify that the **Host (A)** records for `(same as parent folder)` and `dc01` point to `10.1.10.2`.
+3. Open `corp.local` and verify that the domain and domain controller records point to the internal IP address `10.1.10.2`.
 
-   If either name also returns `10.0.2.15`, check DNS registration on `DC01`.
+4. After configuring the workstation’s DNS settings in [Lab 04, Step 5](../04-domain-join-remote-desktop/README.md#step-5-correct-dns-and-retest), run the following commands on `WIN11-CLIENT01`.
 
-   - In `ncpa.cpl`, open **NAT Internet > Properties > IPv4 > Properties > Advanced > DNS**. Clear **Register this connection’s addresses in DNS** if selected.
-   - In **DNS Manager**, check that **DC01 > Properties > Interfaces** lists only `10.1.10.2` as a listening address. Remove the NAT address from **corp.local > Properties > Name Servers** if listed.
-   - For those two names, remove only **Host (A)** records pointing to `10.0.2.15`. Recheck the zone after restarting `DC01`.
+   ```powershell
+   ipconfig /flushdns
+   nslookup corp.local
+   nslookup dc01.corp.local
+   ```
 
-4. After [setting client DNS to `10.1.10.2`](../04-domain-join-remote-desktop/README.md#step-5-correct-dns-and-retest), run `nslookup corp.local` and `nslookup dc01.corp.local` on `WIN11-CLIENT01`. Verify that both names resolve to `10.1.10.2`.
+5. Verify that both names resolve to `10.1.10.2`.
 
    ![After a DNS cache flush, both corp.local and dc01.corp.local resolve to 10.1.10.2](./screenshots/44-client-nslookup-after-fix.png)
 
