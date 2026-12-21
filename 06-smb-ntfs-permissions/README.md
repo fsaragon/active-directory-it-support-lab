@@ -1,6 +1,6 @@
 # Lab 06: SMB File Shares & NTFS Permissions
 
-I used AGDLP to manage access to five departmental SMB shares through group membership. Each folder’s NTFS permissions apply to a Domain Local group.
+To manage file access across five departments, I implemented the AGDLP model with SMB shares and NTFS permissions. This allows IT staff to manage employee access through group membership without modifying folder permissions.
 
 ```text
 User account → Global department group → Domain Local resource group → NTFS permission
@@ -54,6 +54,8 @@ User account → Global department group → Domain Local resource group → NTF
 
    ![Add DL-FS-Finance-Modify description](./screenshots/14-add-dl-fs-finance-modify-description.png)
 
+7. Confirm that the five `-Users` groups are Global and the five `-Modify` groups are Domain Local.
+
    ![ADUC lists the five Global department groups, five Domain Local Modify groups and optional CorpAssets group](./screenshots/15-resource-permission-groups-with-descriptions.png)
 
 ## Step 2: Nest Global groups into resource groups
@@ -70,7 +72,7 @@ User account → Global department group → Domain Local resource group → NTF
 
    ![Add HR-Users Check Names](./screenshots/19-add-hr-users-check-names.png)
 
-3. Apply the change and verify that `HR-Users` appears under **Members**.
+3. Verify that `HR-Users` appears under **Members**, then select **Apply**.
 
    ![HR-Users added to DL-FS-HR-Modify](./screenshots/20-hr-users-added-to-dl-fs-hr-modify.png)
 
@@ -148,7 +150,7 @@ User account → Global department group → Domain Local resource group → NTF
 
     ![Configure DL-FS-HR-Modify NTFS permission](./screenshots/41-configure-dl-fs-hr-modify-ntfs-permission.png)
 
-9. Verify the three explicit entries and apply the changes.
+9. Before applying the changes, verify that SYSTEM and Administrators have **Full Control** and `DL-FS-HR-Modify` has **Modify**. All three entries should show **None** under **Inherited from**.
 
     ![HR NTFS permissions before apply](./screenshots/42-hr-ntfs-permissions-before-apply.png)
 
@@ -206,7 +208,7 @@ User account → Global department group → Domain Local resource group → NTF
     Get-SmbShareAccess -Name "Finance$"
     ```
     
-    ```cmd
+    ```powershell
     icacls "C:\Shares\Departments\Finance"
     ```
     
@@ -230,9 +232,9 @@ User account → Global department group → Domain Local resource group → NTF
 
    ![Open Finance hidden share path](./screenshots/56-open-finance-hidden-share-path.png)
 
-3. Confirm **Access Denied**. The share exists, so check the user’s identity and group membership before changing permissions.
+3. Confirm the **Network Error** that says you do not have permission to access `\\DC01\Finance$`. The share exists, so check the user’s identity and group membership before changing permissions.
 
-   ![Finance user Access Denied](./screenshots/57-finance-user-access-denied.png)
+   ![Network Error reports that the Finance user lacks permission to access the Finance share.](./screenshots/57-finance-user-access-denied.png)
 
 4. Check the current session in Command Prompt.
    
@@ -252,7 +254,7 @@ User account → Global department group → Domain Local resource group → NTF
 
    ![Select Finance user for Effective Access](./screenshots/59-select-finance-user-for-effective-access.png)
 
-6. Lauren Morgan has **no effective permissions** on the Finance folder.
+6. Verify that all 14 permissions show a red X. Lauren Morgan has **no effective permissions** on the Finance folder.
 
    ![All 14 permissions show a red X for Lauren Morgan on the Finance folder](./screenshots/60-finance-user-effective-access-before-fix.png)
 
@@ -280,7 +282,7 @@ Sign out of `WIN11-CLIENT01` and sign back in as `CORP\lmorgan` to refresh group
 
    ![Finance share access restored](./screenshots/65-finance-share-access-restored.png)
 
-2. In the share, select **New > Text Document** and name the file `finance-access-test.txt`.
+2. In File Explorer, enable **View > Show > File name extensions**. In the share, select **New > Text Document** and name the file `finance-access-test.txt`.
 
    ![Finance user create text document](./screenshots/66-finance-user-create-text-document.png)
 
@@ -288,7 +290,7 @@ Sign out of `WIN11-CLIENT01` and sign back in as `CORP\lmorgan` to refresh group
 
    ![Finance user create and edit access verified](./screenshots/67-finance-user-create-and-edit-access-verified.png)
 
-4. Delete `finance-access-test.txt` and confirm permanent deletion.
+4. Delete `finance-access-test.txt`, confirm permanent deletion and verify that the file disappears from the share.
 
    ![Finance user delete access test](./screenshots/68-finance-user-delete-access-test.png)
 
@@ -304,7 +306,7 @@ Sign out of `WIN11-CLIENT01` and sign back in as `CORP\lmorgan` to refresh group
 
 ## Step 9: Test cross-department access
 
-1. Sign out of the Finance account and sign in as `CORP\hkim`.
+1. On `WIN11-CLIENT01`, sign out of the Finance account and sign in as `CORP\hkim`.
 
    ![HR user domain sign-in](./screenshots/71-hr-user-domain-sign-in.png)
 
@@ -314,11 +316,11 @@ Sign out of `WIN11-CLIENT01` and sign back in as `CORP\lmorgan` to refresh group
 
    ![HR user authorized share access](./screenshots/73-hr-user-authorized-share-access.png)
 
-3. With the same account, open `\\DC01\Finance$` and verify **Access Denied**.
+3. With the same account, open `\\DC01\Finance$` and verify the same permission error.
 
    ![Enter Finance share path as HR user](./screenshots/74-enter-finance-share-path-as-hr-user.png)
 
-   ![HR user Finance share access denied](./screenshots/75-hr-user-finance-share-access-denied.png)
+   ![Network Error reports that the HR user lacks permission to access the Finance share.](./screenshots/75-hr-user-finance-share-access-denied.png)
 
 ## Step 10: Validate the final configuration
 

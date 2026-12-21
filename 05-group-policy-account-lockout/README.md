@@ -1,12 +1,12 @@
 # Lab 05: Group Policy & Account Lockout
 
-I configured a three-attempt lockout policy, triggered a lockout and restored Hana Kim’s access through ADUC.
+Group Policy was configured to lock domain accounts after three failed sign-in attempts. To test the policy, I triggered an account lockout, restored access through ADUC and verified successful sign-in.
+
+The lockout test runs on `WIN11-CLIENT01` as `CORP\hkim`. The unlock runs in ADUC on `DC01`.
 
 ---
 
 ## Step 1: Open the domain policy
-
-Use the domain-joined workstation and a separate administrator account for recovery.
 
 1. On `DC01`, open **Server Manager > Tools > Group Policy Management**.
 
@@ -65,7 +65,7 @@ Use the domain-joined workstation and a separate administrator account for recov
 
    ![gpupdate force after lockout policy](./screenshots/67-gpupdate-force-after-lockout-policy.png)
 
-2. Repeat on `DC01`, which enforces the domain lockout policy.
+2. Repeat on `DC01`, which enforces the domain lockout policy. Verify that both **Computer Policy** and **User Policy** updated successfully on each machine.
 
    ![gpupdate force on DC01 after lockout policy](./screenshots/68-gpupdate-force-on-dc01-after-lockout-policy.png)
 
@@ -94,10 +94,6 @@ On the client, attempt to sign in as `CORP\hkim` using an incorrect password thr
 1. On `WIN11-CLIENT01`, sign in as `CORP\hkim` with the correct password.
 
    ![hkim sign-in after unlock password entered](./screenshots/73-hkim-sign-in-after-unlock-password-entered.png)
-
-   ![hkim welcome after unlock](./screenshots/74-hkim-welcome-after-unlock.png)
-
-   ![Windows 11 desktop after sign-in](./screenshots/75-hkim-desktop-after-unlock.png)
 
 2. In Command Prompt, verify that `whoami` returns `corp\hkim`.
 

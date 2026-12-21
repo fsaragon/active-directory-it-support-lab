@@ -1,5 +1,7 @@
 # Environment Setup
 
+I set up a Windows Server 2022 VM and a Windows 11 Pro VM in VirtualBox for the six Active Directory labs.
+
 - `DC01`: Windows Server 2022 Standard Evaluation (Desktop Experience)
 - `WIN11-CLIENT01`: Windows 11 Pro
 
@@ -25,7 +27,7 @@ I recommend 24 GB of host RAM to run both VMs alongside other applications.
    - **OS Version:** Windows Server 2022 (64-bit)
    - **Proceed with Unattended Installation:** Unchecked
 
-   ![DC01 name, ISO, and unattended installation disabled](./screenshots/01-dc01-name-iso-skip-unattended.png)
+   ![DC01 name, ISO and unattended installation disabled](./screenshots/01-dc01-name-iso-skip-unattended.png)
 
 2. Under **Specify virtual hardware**, set the memory, CPU count and firmware.
 
@@ -87,8 +89,6 @@ The VirtualBox VM name and Windows hostname are separate settings.
 
    ![Administrator sign-in screen with password field redacted](./screenshots/10-admin-password-sign-in.png)
 
-   ![Windows Server 2022 desktop loaded after successful sign-in](./screenshots/11-server-desktop-loaded.png)
-
 4. Verify that **Server Manager > Dashboard** loads.
 
    ![Server Manager open on DC01](./screenshots/12-server-manager-open.png)
@@ -106,7 +106,7 @@ The VirtualBox VM name and Windows hostname are separate settings.
    - **OS Version:** Windows 11 (64-bit)
    - **Proceed with Unattended Installation:** Unchecked
 
-   ![WIN11-CLIENT01 name, ISO, and unattended installation disabled](./screenshots/13-win11-name-iso-skip-unattended.png)
+   ![WIN11-CLIENT01 name, ISO and unattended installation disabled](./screenshots/13-win11-name-iso-skip-unattended.png)
 
    VirtualBox may detect Windows 11 Home. Choose Pro during installation for Active Directory domain join.
 
@@ -179,8 +179,6 @@ The VirtualBox VM name and Windows hostname are separate settings.
 
    ![First of three local account security questions with answer redacted](./screenshots/27-win11-security-questions.png)
 
-   ![Windows 11 desktop loaded](./screenshots/28-windows-11-desktop.png)
-
 Use `.\localadmin` to sign in to the local account after joining the domain.
 
 ## Step 7: Verify the Windows 11 edition and version
@@ -205,7 +203,7 @@ With both VMs powered off, open **Settings > Network > Adapter 1** for each VM. 
 
 - Verified both operating systems boot successfully, the local accounts are accessible and both VMs use NAT for initial setup.
 
-Eject any remaining installation ISOs and install Windows updates while both VMs have internet access.
+Before continuing, eject any remaining installation ISOs, install Windows updates and confirm the client hostname is `WIN11-CLIENT01`.
 
 ## References
 

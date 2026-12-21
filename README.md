@@ -30,7 +30,7 @@ I built an Active Directory environment using Windows Server 2022 and Windows 11
 
 ### 02. [Active Directory Users, Groups & OUs ➔](02-active-directory-users-groups/README.md)
 
-\- Set up organizational units (OUs) for HR, IT, Finance, Sales, and Operations, then manually created an HR account.
+\- Set up organizational units (OUs) for HR, IT, Finance, Sales and Operations, then manually created an HR account.
 
 <table>
   <tr>
@@ -47,11 +47,11 @@ I built an Active Directory environment using Windows Server 2022 and Windows 11
 
 <table>
   <tr>
-    <th width="65%">Departmental group scopes</th>
+    <th width="65%">Departmental groups</th>
     <th width="35%">HR group membership</th>
   </tr>
   <tr>
-    <td align="center" valign="middle" width="65%"><a href="06-smb-ntfs-permissions/screenshots/15-resource-permission-groups-with-descriptions.png"><img src="06-smb-ntfs-permissions/screenshots/15-resource-permission-groups-with-descriptions.png" width="100%" alt="The Type column in ADUC shows all five department groups as Global and the file access groups as Domain Local."></a></td>
+    <td align="center" valign="middle" width="65%"><a href="02-active-directory-users-groups/screenshots/21-department-security-groups-created.png"><img src="02-active-directory-users-groups/screenshots/21-department-security-groups-created.png" width="100%" alt="Five departmental groups listed in the Groups OU."></a></td>
     <td align="center" valign="middle" width="35%"><a href="02-active-directory-users-groups/screenshots/26-hana-kim-member-of-hr-users.png"><img src="02-active-directory-users-groups/screenshots/26-hana-kim-member-of-hr-users.png" width="100%" alt="Hana Kim belongs to Domain Users and HR-Users."></a></td>
   </tr>
 </table>
@@ -85,6 +85,17 @@ I built an Active Directory environment using Windows Server 2022 and Windows 11
 </table>
 
 \- Created a lab backup service account and configured logon-hour restrictions for a test user.
+
+<table>
+  <tr>
+    <th width="47%">Backup service account</th>
+    <th width="53%">Logon hours</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="47%"><a href="03-powershell-account-management/screenshots/49b-svc-backup-account.png"><img src="03-powershell-account-management/screenshots/49b-svc-backup-account.png" width="100%" alt="The Account tab for Service Backup shows the logon name svc_backup."></a></td>
+    <td align="center" valign="middle" width="53%"><a href="03-powershell-account-management/screenshots/52-tyler-foster-logon-hours-saved.png"><img src="03-powershell-account-management/screenshots/52-tyler-foster-logon-hours-saved.png" width="100%" alt="Tyler Foster’s logon hours deny sign-in on Sunday from midnight to 6 AM and allow all other hours."></a></td>
+  </tr>
+</table>
 
 ---
 
@@ -175,6 +186,17 @@ I built an Active Directory environment using Windows Server 2022 and Windows 11
 </table>
 
 \- Used PowerShell to verify group nesting, SMB permissions and NTFS entries across all five departments.
+
+<table>
+  <tr>
+    <th width="48%">Departmental group nesting</th>
+    <th width="52%">NTFS permissions</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="48%"><a href="06-smb-ntfs-permissions/screenshots/76-department-group-nesting-verified.png"><img src="06-smb-ntfs-permissions/screenshots/76-department-group-nesting-verified.png" width="100%" alt="Each department’s -Modify group contains its corresponding -Users group."></a></td>
+    <td align="center" valign="middle" width="52%"><a href="06-smb-ntfs-permissions/screenshots/78-five-department-ntfs-acl-all-matches-verified.png"><img src="06-smb-ntfs-permissions/screenshots/78-five-department-ntfs-acl-all-matches-verified.png" width="100%" alt="PowerShell shows explicit Allow entries for Modify and Synchronize on all five department folders."></a></td>
+  </tr>
+</table>
 
 ---
 

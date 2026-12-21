@@ -1,6 +1,6 @@
 # Lab 04: Windows Domain Join & Remote Desktop
 
-I corrected a simulated DNS failure that prevented `WIN11-CLIENT01` from joining `corp.local`, verified domain sign-in and configured Remote Desktop access for `IT-Users`.
+Incorrect DNS settings prevented the Windows 11 workstation from joining `corp.local` during a simulated failure. After correcting the DNS configuration, I joined the workstation to the domain, verified user sign-in and configured Remote Desktop access for the IT security group.
 
 ## Client configuration
 
@@ -20,11 +20,9 @@ I corrected a simulated DNS failure that prevented `WIN11-CLIENT01` from joining
 
    ![DC01 ipconfig command](./screenshots/01-dc01-ipconfig-command.png)
 
-   ![DC01 uses 10.1.10.2 on AD-Lab and lists the loopback addresses for DNS](./screenshots/02-dc01-ad-lab-ipconfig-verification.png)
-
 2. Verify that **AD-Lab Network** uses `10.1.10.2`. After promotion, `DC01` used loopback (`::1` and `127.0.0.1`) for its own DNS queries. Clients use `10.1.10.2`.
 
-3. Run `nslookup corp.local` and `nslookup dc01.corp.local`. Both should return `10.1.10.2`. If either returns the NAT address, check [DNS registration on DC01](../01-domain-controller-dns/README.md#step-8-configure-and-verify-dns).
+   ![DC01 uses 10.1.10.2 on AD-Lab and lists the loopback addresses for DNS](./screenshots/02-dc01-ad-lab-ipconfig-verification.png)
 
 ## Step 2: Connect the client to AD-Lab
 
@@ -76,7 +74,7 @@ I corrected a simulated DNS failure that prevented `WIN11-CLIENT01` from joining
 
    ![nslookup corp.local fails wrong DNS](./screenshots/15-nslookup-corp-local-fails-wrong-dns.png)
 
-2. Run `nslookup dc01.corp.local`. Both lookups should fail.
+2. Run `nslookup dc01.corp.local`. Both lookups returned `No response from server`.
 
    ![nslookup dc01.corp.local fails wrong DNS](./screenshots/16-nslookup-dc01-corp-local-fails-wrong-dns.png)
 
@@ -98,7 +96,7 @@ I corrected a simulated DNS failure that prevented `WIN11-CLIENT01` from joining
 
    ![Domain join failure DNS error](./screenshots/20-domain-join-failure-dns-error.png)
 
-The client was querying a public DNS server (`8.8.8.8`) for a private domain. It needed the internal DNS server on `DC01`.
+The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS server on `DC01` to locate `corp.local`.
 
 ## Step 5: Correct DNS and retest
 
@@ -110,13 +108,15 @@ The client was querying a public DNS server (`8.8.8.8`) for a private domain. It
 
    ![WIN11 ipconfig shows correct DNS](./screenshots/22-win11-ipconfig-shows-correct-dns.png)
 
-3. On `WIN11-CLIENT01`, flush the DNS cache and repeat both lookups. Both names should resolve to `10.1.10.2`.
+3. On `WIN11-CLIENT01`, flush the DNS cache and repeat both lookups in PowerShell.
 
-   ```cmd
+   ```powershell
    ipconfig /flushdns
    nslookup corp.local
    nslookup dc01.corp.local
    ```
+
+   Verify that both names resolve to `10.1.10.2`. If either returns the NAT address, check [DNS registration on DC01](../01-domain-controller-dns/README.md#step-8-configure-and-verify-dns).
 
    ![PowerShell shows both names resolving to 10.1.10.2 after the DNS correction](../01-domain-controller-dns/screenshots/44-client-nslookup-after-fix.png)
 
@@ -151,10 +151,6 @@ The client was querying a public DNS server (`8.8.8.8`) for a private domain. It
 1. Select **Other user** and sign in as `CORP\hkim`. Change the password if prompted.
 
    ![Domain user sign-in hkim](./screenshots/32-domain-user-sign-in-hkim.png)
-
-   ![Domain user welcome hkim](./screenshots/33-domain-user-welcome-hkim.png)
-
-   ![Domain user desktop hkim](./screenshots/34-domain-user-desktop-hkim.png)
 
 2. In Command Prompt, verify that `whoami` returns `corp\hkim`.
 
@@ -218,7 +214,7 @@ The client was querying a public DNS server (`8.8.8.8`) for a private domain. It
 
    ![Windows resolves the IT-Users group name in corp.local](./screenshots/50-it-users-name-resolved.png)
 
-3. Save the change and verify `CORP\IT-Users` appears in **Remote Desktop Users**.
+3. Verify that `CORP\IT-Users` appears in **Remote Desktop Users**, then select **OK**.
 
    ![IT-Users added to Remote Desktop Users](./screenshots/51-it-users-added-to-remote-desktop-users.png)
 
@@ -239,8 +235,6 @@ The client was querying a public DNS server (`8.8.8.8`) for a private domain. It
 4. Review the session warning. Continuing may disconnect the current user.
 
    ![RDP another user signed in warning](./screenshots/55-rdp-another-user-signed-in-warning.png)
-
-   ![RDP session established WIN11-CLIENT01](./screenshots/56-rdp-session-established-win11-client01.png)
 
 5. In the remote session, run both commands in Command Prompt.
    
