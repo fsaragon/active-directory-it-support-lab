@@ -78,7 +78,7 @@ Run the script only in the `corp.local` lab.
 
    ![Five users in the Finance OU](./screenshots/34-finance-users-created-in-aduc.png)
 
-4. Next, compare one user’s group membership with the CSV. For example, double-click **Sarah Collins** in **Finance** and confirm that the **Member Of** tab lists `Finance-Users`.
+4. Compare one user’s group membership with the CSV. For example, double-click **Sarah Collins** in **Finance** and confirm that the **Member Of** tab lists `Finance-Users`.
 
    ![Sarah Collins belongs to Finance-Users](./screenshots/35-bulk-user-member-of-finance-users.png)
 

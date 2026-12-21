@@ -83,7 +83,7 @@ The VirtualBox name and Windows hostname are separate. Set the server hostname i
 
 2. At the lock screen, select **Input > Keyboard > Insert Ctrl-Alt-Del** in VirtualBox.
 
-   ![VirtualBox Input menu showing Insert Ctrl+Alt+Del](./screenshots/09-ctrl-alt-del-sent.png)
+   ![VirtualBox Keyboard menu showing Insert Ctrl-Alt-Del](./screenshots/09-ctrl-alt-del-sent.png)
 
 3. Sign in as the local `Administrator`.
 
@@ -91,7 +91,7 @@ The VirtualBox name and Windows hostname are separate. Set the server hostname i
 
 4. Verify that **Server Manager > Dashboard** loads.
 
-   ![Server Manager open on DC01](./screenshots/12-server-manager-open.png)
+   ![Server Manager dashboard after sign-in](./screenshots/12-server-manager-open.png)
 
 ---
 
@@ -163,11 +163,11 @@ The VirtualBox name and Windows hostname are separate. Set the server hostname i
 
 3. On the sign-in screen, select **Sign-in options**.
 
-   ![Windows 11 sign-in options selected](./screenshots/23-win11-sign-in-options.png)
+   ![Windows 11 setup with Sign-in options highlighted](./screenshots/23-win11-sign-in-options.png)
 
 4. Select **Domain join instead** to create a local account. The workstation joins `corp.local` in Lab 04.
 
-   ![Windows 11 Domain join instead option selected](./screenshots/24-win11-domain-join-instead.png)
+   ![Windows 11 setup with Domain join instead highlighted](./screenshots/24-win11-domain-join-instead.png)
 
 5. Enter `localadmin` as the username.
 

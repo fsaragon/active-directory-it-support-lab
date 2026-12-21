@@ -26,7 +26,7 @@ User account → Global department group → Domain Local resource group → NTF
 
    ![Create HR resource group menu](./screenshots/05-create-hr-resource-group-menu.png)
 
-2. Create `DL-FS-HR-Modify` with **Domain Local** scope and **Security** type.
+2. Create `DL-FS-HR-Modify` with **Domain local** scope and **Security** type.
 
    ![Configure DL-FS-HR-Modify group](./screenshots/06-configure-dl-fs-hr-modify-group.png)
 
@@ -126,7 +126,7 @@ User account → Global department group → Domain Local resource group → NTF
 
    ![HR inherited permissions converted to explicit](./screenshots/33-hr-inherited-permissions-converted-to-explicit.png)
 
-5. Remove both `CORP\Users` entries (**Read and execute** and **Special**) and `CREATOR OWNER`.
+5. Remove both `CORP\Users` entries (**Read & execute** and **Special**) and `CREATOR OWNER`.
 
    ![Select CORP Users Read Execute permission](./screenshots/34-select-corp-users-read-execute-permission.png)
 
@@ -134,7 +134,7 @@ User account → Global department group → Domain Local resource group → NTF
 
    ![Select CORP Users special permission](./screenshots/36-select-corp-users-special-permission.png)
 
-6. Keep **Full Control** for SYSTEM and Administrators.
+6. Keep **Full control** for SYSTEM and Administrators.
 
    ![HR broad user permissions removed](./screenshots/37-hr-broad-user-permissions-removed.png)
 
@@ -150,7 +150,7 @@ User account → Global department group → Domain Local resource group → NTF
 
     ![Configure DL-FS-HR-Modify NTFS permission](./screenshots/41-configure-dl-fs-hr-modify-ntfs-permission.png)
 
-9. Verify that SYSTEM and Administrators have **Full Control** and `DL-FS-HR-Modify` has **Modify**. All three entries should show **None** under **Inherited from**. Select **Apply**, then **OK**.
+9. Verify that SYSTEM and Administrators have **Full control** and `DL-FS-HR-Modify` has **Modify**. All three entries should show **None** under **Inherited from**. Select **Apply**, then **OK**.
 
     ![HR NTFS permissions before apply](./screenshots/42-hr-ntfs-permissions-before-apply.png)
 
@@ -420,7 +420,7 @@ Run these checks in Windows PowerShell on `DC01`.
 | Root cause | Missing Finance-Users membership in DL-FS-Finance-Modify |
 | Resolution | Added `Finance-Users` to the group that already had NTFS Modify access, then signed back in |
 | Finance after fix | Open, create, edit, save and delete succeeded |
-| HR after the fix | Opened the HR share and received Access Denied on the Finance share |
+| HR after fix | Opened the HR share and received Access Denied on the Finance share |
 
 PowerShell confirmed the expected group nesting, SMB permissions and explicit NTFS Modify entries across all five departments.
 

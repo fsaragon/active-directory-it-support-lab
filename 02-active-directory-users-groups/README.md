@@ -142,7 +142,7 @@ corp.local
 
 ## Results
 
-- Verified the OU hierarchy, Hana Kim's account and `HR-Users` membership.
+- Verified the OU hierarchy, Hana Kim’s account and `HR-Users` membership.
 
 ![Final Lab 02 ADUC structure](./screenshots/58-final-lab02-aduc-structure.png)
 

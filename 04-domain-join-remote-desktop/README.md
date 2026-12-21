@@ -60,7 +60,7 @@ Incorrect DNS settings prevented the Windows 11 workstation from joining `corp.l
 
 5. Set the IP address to `10.1.10.3` and the subnet mask to `255.255.255.0`. Use `8.8.8.8` as the preferred DNS server to reproduce the failure.
 
-   ![WIN11 static IP wrong DNS 8888](./screenshots/13-win11-static-ip-wrong-dns-8888.png)
+   ![IPv4 settings show 10.1.10.3 as the client IP and 8.8.8.8 as the preferred DNS server](./screenshots/13-win11-static-ip-wrong-dns-8888.png)
 
 6. Run `ipconfig /all` and confirm the address is `10.1.10.3` and DNS is `8.8.8.8`.
 
@@ -94,7 +94,7 @@ Incorrect DNS settings prevented the Windows 11 workstation from joining `corp.l
 
 4. Verify that Windows reports it cannot contact a domain controller for `corp.local`.
 
-   ![Domain join failure DNS error](./screenshots/20-domain-join-failure-dns-error.png)
+   ![Windows could not contact a domain controller for corp.local](./screenshots/20-domain-join-failure-dns-error.png)
 
 The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS server on `DC01` to locate `corp.local`.
 
@@ -172,7 +172,7 @@ The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS
 
    ![Open ADUC from Server Manager](../02-active-directory-users-groups/screenshots/01-open-aduc-from-server-manager.png)
 
-2. Expand `corp.local > Computers` and verify `WIN11-CLIENT01` exists.
+2. Expand `corp.local`, select **Computers** and verify that `WIN11-CLIENT01` appears.
 
    ![ADUC WIN11-CLIENT01 computer object](./screenshots/40-aduc-win11-client01-computer-object.png)
 
