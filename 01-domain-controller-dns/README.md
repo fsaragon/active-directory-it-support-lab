@@ -81,7 +81,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
    | Ethernet (NAT) | `10.0.2.15` | `10.0.2.2` |
    | Ethernet 2 (Internal Network) | `169.254.9.79` | None |
 
-   Without a DHCP lease, Windows assigned the internal adapter an APIPA address (`169.254.x.x`). If needed, match **Physical Address** in `ipconfig /all` to the MAC address in VirtualBox.
+   Without a DHCP lease, Windows assigned the internal adapter an APIPA address (`169.254.x.x`).
 
 3. In **Network Connections**, right-click the NAT adapter (`Ethernet`) and select **Rename**.
 
