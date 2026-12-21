@@ -23,7 +23,7 @@ corp.local
 
 ## Step 1: Create the OU hierarchy
 
-1. On `DC01`, sign in as a domain administrator and open **Server Manager > Tools > Active Directory Users and Computers** (ADUC).
+1. On `DC01`, sign in as a domain administrator and open **Server Manager > Tools > Active Directory Users and Computers** (ADUC). Expand `corp.local`.
 
    ![Open ADUC from Server Manager](./screenshots/01-open-aduc-from-server-manager.png)
 
@@ -57,7 +57,7 @@ corp.local
 
    ![Create HR OU dialog](./screenshots/10-create-hr-ou-dialog.png)
 
-4. Add `Finance`, `IT`, `Operations` and `Sales` under `Departments`.
+4. Add `Finance`, `IT`, `Operations` and `Sales` alongside `HR`. Verify all five OUs appear under `Company > Departments`.
 
    ![Department OUs created](./screenshots/11-department-ous-created.png)
 
@@ -112,7 +112,7 @@ corp.local
 
    ![Create HR-Users group dialog](./screenshots/20-create-hr-users-group-dialog.png)
 
-3. Use the same settings for `Finance-Users`, `IT-Users`, `Operations-Users` and `Sales-Users`.
+3. Use the same settings for `Finance-Users`, `IT-Users`, `Operations-Users` and `Sales-Users`. Widen the **Name** and **Type** columns to verify that all five are Global security groups.
 
    ![Five departmental groups listed in the Groups OU](./screenshots/21-department-security-groups-created.png)
 
@@ -126,7 +126,7 @@ corp.local
 
    ![Add manual user to HR-Users typed](./screenshots/23-add-hkim-to-hr-users-typed.png)
 
-   Select **Check Names** to resolve `hkim` to Hana Kim (`hkim@corp.local`).
+   Select **Check Names**. Confirm that `hkim` resolves to Hana Kim (`hkim@corp.local`), then select **OK**.
 
    ![Check names for manual user](./screenshots/24-add-hkim-to-hr-users-check-names.png)
 

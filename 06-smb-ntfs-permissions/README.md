@@ -54,19 +54,19 @@ User account → Global department group → Domain Local resource group → NTF
 
    ![Add DL-FS-Finance-Modify description](./screenshots/14-add-dl-fs-finance-modify-description.png)
 
-7. Confirm that the five `-Users` groups are Global and the five `-Modify` groups are Domain Local.
+7. In the **Type** column, verify **Security Group - Global** for all five `-Users` groups and **Security Group - Domain Local** for all five `-Modify` groups.
 
    ![ADUC lists the five Global department groups, five Domain Local Modify groups and optional CorpAssets group](./screenshots/15-resource-permission-groups-with-descriptions.png)
 
 ## Step 2: Nest Global groups into resource groups
 
-1. Open **Properties > Members** for `DL-FS-HR-Modify`.
+1. Open **Properties > Members** for `DL-FS-HR-Modify` and confirm the list is empty.
 
    ![Open DL-FS-HR-Modify properties](./screenshots/16-open-dl-fs-hr-modify-properties.png)
 
    ![DL-FS-HR-Modify members before add](./screenshots/17-dl-fs-hr-modify-members-before-add.png)
 
-2. Select **Add**, enter `HR-Users` and select **Check Names**.
+2. Select **Add**, enter `HR-Users` and select **Check Names**. Confirm the group name, then select **OK**.
 
    ![Add HR-Users to DL-FS-HR-Modify typed](./screenshots/18-add-hr-users-to-dl-fs-hr-modify-typed.png)
 
@@ -84,7 +84,7 @@ User account → Global department group → Domain Local resource group → NTF
 
    ![Add department groups to CorpAssets Read typed](./screenshots/21-add-department-groups-to-corpassets-read-typed.png)
 
-2. Use **Check Names** to resolve all five groups.
+2. Select **Check Names**, verify that all five names resolve and select **OK**.
 
    ![Department groups CorpAssets Check Names](./screenshots/22-department-groups-corpassets-check-names.png)
 
@@ -138,7 +138,7 @@ User account → Global department group → Domain Local resource group → NTF
 
    ![HR broad user permissions removed](./screenshots/37-hr-broad-user-permissions-removed.png)
 
-7. Choose **Add > Select a principal**. Enter `DL-FS-HR-Modify` and select **Check Names**.
+7. Choose **Add > Select a principal**. Enter `DL-FS-HR-Modify`, select **Check Names** and confirm the group with **OK**.
 
     ![Select principal for HR NTFS permission](./screenshots/38-select-principal-for-hr-ntfs-permission.png)
 
@@ -146,11 +146,11 @@ User account → Global department group → Domain Local resource group → NTF
 
     ![DL-FS-HR-Modify principal resolved](./screenshots/40-dl-fs-hr-modify-principal-resolved.png)
 
-8. Set **Type** to **Allow**, select **Modify** and apply it to **This folder, subfolders and files**.
+8. Set **Type** to **Allow**. Under **Applies to**, choose **This folder, subfolders and files**. Select **Modify**, then **OK**.
 
     ![Configure DL-FS-HR-Modify NTFS permission](./screenshots/41-configure-dl-fs-hr-modify-ntfs-permission.png)
 
-9. Before applying the changes, verify that SYSTEM and Administrators have **Full Control** and `DL-FS-HR-Modify` has **Modify**. All three entries should show **None** under **Inherited from**.
+9. Verify that SYSTEM and Administrators have **Full Control** and `DL-FS-HR-Modify` has **Modify**. All three entries should show **None** under **Inherited from**. Select **Apply**, then **OK**.
 
     ![HR NTFS permissions before apply](./screenshots/42-hr-ntfs-permissions-before-apply.png)
 

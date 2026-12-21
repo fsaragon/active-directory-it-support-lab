@@ -116,7 +116,7 @@ The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS
    nslookup dc01.corp.local
    ```
 
-   Verify that both names resolve to `10.1.10.2`. If either returns the NAT address, check [DNS registration on DC01](../01-domain-controller-dns/README.md#step-8-configure-and-verify-dns).
+   **Server** identifies the DNS resolver. For each query, verify that the **Address** below **Name** is `10.1.10.2`. If either answer includes the NAT address, check [DNS registration on DC01](../01-domain-controller-dns/README.md#step-8-configure-and-verify-dns).
 
    ![PowerShell shows both names resolving to 10.1.10.2 after the DNS correction](../01-domain-controller-dns/screenshots/44-client-nslookup-after-fix.png)
 
@@ -160,7 +160,7 @@ The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS
 
    ![hostname WIN11-CLIENT01 verification](./screenshots/36-hostname-win11-client01-verification.png)
 
-4. Run `systeminfo` and check the domain (`corp.local`) and logon server (`DC01`).
+4. Run `systeminfo`. Verify that **Domain** shows `corp.local` and **Logon Server** shows `\\DC01`.
 
    ![systeminfo command start](./screenshots/37-systeminfo-command-start.png)
 
@@ -212,6 +212,8 @@ The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS
 
    ![Enter IT-Users click Check Names](./screenshots/49-enter-it-users-click-check-names.png)
 
+   When Windows underlines `IT-Users`, select **OK**.
+
    ![Windows resolves the IT-Users group name in corp.local](./screenshots/50-it-users-name-resolved.png)
 
 3. Verify that `CORP\IT-Users` appears in **Remote Desktop Users**, then select **OK**.
@@ -232,7 +234,7 @@ The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS
 
    ![RDP admin credentials entered](./screenshots/54-rdp-admin-credentials-entered.png)
 
-4. Review the session warning. Continuing may disconnect the current user.
+4. Review the session warning. Select **Yes** only if it’s safe to disconnect the signed-in lab user.
 
    ![RDP another user signed in warning](./screenshots/55-rdp-another-user-signed-in-warning.png)
 

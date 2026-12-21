@@ -98,7 +98,7 @@ The original script used `C:\Lab02` and a hardcoded lab password. The published 
 
    ![The HR OU contains four CSV users and Hana Kim](./screenshots/33-hr-users-created-in-aduc.png)
 
-3. Check the remaining department OUs against the CSV. The Finance OU should contain five users.
+3. Compare the remaining OUs with the CSV. Finance, IT, Operations and Sales should each contain five users.
 
    ![Five users in the Finance OU](./screenshots/34-finance-users-created-in-aduc.png)
 
@@ -162,6 +162,8 @@ I configured `svc_backup` as a lab service account with a non-expiring password.
 
    ![Create service account password options](./screenshots/47-create-svc-backup-password-options.png)
 
+   Select **Next**. Verify `svc_backup@corp.local` and **The password never expires** on the summary page, then select **Finish**.
+
    ![Create service account confirmation](./screenshots/48-create-svc-backup-confirmation.png)
 
 4. Under **Service Accounts > Service Backup > Account**, verify the logon name is `svc_backup`.
@@ -176,7 +178,7 @@ I configured `svc_backup` as a lab service account with a non-expiring password.
 
    ![Test user Account tab](./screenshots/50-tyler-foster-account-tab.png)
 
-2. Start with all hours permitted (blue). Select **Sunday, 12:00 AM to 6:00 AM**.
+2. Start with all hours permitted (blue). Select the first six cells on Sunday and confirm the range is **12:00 AM to 6:00 AM**.
 
 3. Select **Logon Denied**, then **OK** and **Apply**.
 
