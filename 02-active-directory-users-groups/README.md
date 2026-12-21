@@ -112,7 +112,7 @@ corp.local
 
    ![Create HR-Users group dialog](./screenshots/20-create-hr-users-group-dialog.png)
 
-3. Use the same settings for `Finance-Users`, `IT-Users`, `Operations-Users` and `Sales-Users`. Widen the **Name** and **Type** columns to verify that all five are Global security groups.
+3. Use the same settings for `Finance-Users`, `IT-Users`, `Operations-Users` and `Sales-Users`.
 
    ![Five departmental groups listed in the Groups OU](./screenshots/21-department-security-groups-created.png)
 
