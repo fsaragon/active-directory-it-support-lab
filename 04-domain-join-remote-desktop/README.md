@@ -70,13 +70,16 @@ Incorrect DNS settings prevented the Windows 11 workstation from joining `corp.l
 
 ## Step 4: Reproduce the DNS and domain join failure
 
-1. Run `nslookup corp.local`.
+On `WIN11-CLIENT01`, run both lookups in Command Prompt.
 
-   ![nslookup corp.local fails wrong DNS](./screenshots/15-nslookup-corp-local-fails-wrong-dns.png)
+```cmd
+nslookup corp.local
+nslookup dc01.corp.local
+```
 
-2. Run `nslookup dc01.corp.local`. Both lookups returned `No response from server`.
+With DNS set to `8.8.8.8`, both lookups returned `No response from server`.
 
-   ![nslookup dc01.corp.local fails wrong DNS](./screenshots/16-nslookup-dc01-corp-local-fails-wrong-dns.png)
+![Both corp.local and dc01.corp.local lookups show No response from server](./screenshots/16-nslookup-dc01-corp-local-fails-wrong-dns.png)
 
 ### Attempt the domain join
 
@@ -88,7 +91,7 @@ Incorrect DNS settings prevented the Windows 11 workstation from joining `corp.l
 
    ![WIN11 computer name before domain join](./screenshots/18-win11-computer-name-before-domain-join.png)
 
-3. Under **Member of**, select **Domain** and enter `corp.local`.
+3. Under **Member of**, select **Domain**, enter `corp.local` and select **OK**.
 
    ![Enter corp.local domain with wrong DNS](./screenshots/19-enter-corp-local-domain-with-wrong-dns.png)
 
@@ -120,29 +123,27 @@ The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS
 
    ![PowerShell shows both names resolving to 10.1.10.2 after the DNS correction](../01-domain-controller-dns/screenshots/44-client-nslookup-after-fix.png)
 
-4. If the join still fails after both names resolve, run `ping /4 dc01.corp.local`. For timeouts, check network connectivity and ICMP rules.
-
 ## Step 6: Join the domain
 
 1. Reopen `sysdm.cpl` and select **Computer Name > Change**.
 
    ![WIN11 open system properties click Change](./screenshots/26-win11-open-system-properties-click-change.png)
 
-2. Select **Domain** and enter `corp.local`.
+2. Select **Domain**, enter `corp.local` and select **OK**.
 
    ![Enter corp.local domain after DNS fix](./screenshots/27-enter-corp-local-domain-after-dns-fix.png)
 
-3. Enter credentials for an account authorized to join the computer to the domain.
+   If Windows still can’t contact a domain controller, run `ping /4 dc01.corp.local`. For timeouts, check network connectivity and ICMP rules.
+
+3. Enter credentials for an account authorized to join the computer to the domain and select **OK**.
 
    ![Domain join credentials after DNS fix](./screenshots/28-domain-join-credentials-after-dns-fix.png)
 
-4. Verify the welcome message for `corp.local`.
+4. Verify the welcome message for `corp.local` and select **OK**.
 
    ![Domain join success message](./screenshots/29-domain-join-success-message.png)
 
-5. Restart `WIN11-CLIENT01` to complete the join.
-
-   ![Restart required after domain join](./screenshots/30-restart-required-after-domain-join.png)
+5. Select **OK** on the restart notice and close **System Properties**. Save any open work and select **Restart Now** to complete the join.
 
    ![Restart now prompt after domain join](./screenshots/31-restart-now-prompt-after-domain-join.png)
 
@@ -152,19 +153,13 @@ The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS
 
    ![Domain user sign-in hkim](./screenshots/32-domain-user-sign-in-hkim.png)
 
-2. In Command Prompt, verify that `whoami` returns `corp\hkim`.
+2. In Command Prompt, run `whoami` to verify `corp\hkim`, then `hostname` to verify `WIN11-CLIENT01`.
 
-   ![whoami domain user verification](./screenshots/35-whoami-domain-user-verification.png)
+   ![Command Prompt shows corp\hkim signed in on WIN11-CLIENT01](./screenshots/36-hostname-win11-client01-verification.png)
 
-3. Verify that `hostname` returns `WIN11-CLIENT01`.
+3. Run `systeminfo`. Verify that **Domain** shows `corp.local` and **Logon Server** shows `\\DC01`.
 
-   ![hostname WIN11-CLIENT01 verification](./screenshots/36-hostname-win11-client01-verification.png)
-
-4. Run `systeminfo`. Verify that **Domain** shows `corp.local` and **Logon Server** shows `\\DC01`.
-
-   ![systeminfo command start](./screenshots/37-systeminfo-command-start.png)
-
-   ![systeminfo domain verification](./screenshots/38-systeminfo-domain-verification.png)
+   ![System information lists corp.local as the domain and DC01 as the logon server](./screenshots/38-systeminfo-domain-verification.png)
 
 ## Step 8: Verify the computer object
 

@@ -38,13 +38,18 @@ User account → Global department group → Domain Local resource group → NTF
 
 4. Create `DL-FS-Finance-Modify`, `DL-FS-IT-Modify`, `DL-FS-Operations-Modify` and `DL-FS-Sales-Modify` with the same scope and type.
 
-   ![Configure DL-FS-Finance-Modify group](./screenshots/09-configure-dl-fs-finance-modify-group.png)
+   <details>
+   <summary>View security group settings for Finance, IT, Operations and Sales</summary>
 
-   ![Configure DL-FS-IT-Modify group](./screenshots/10-configure-dl-fs-it-modify-group.png)
+   ![DL-FS-Finance-Modify with Domain local scope and Security type](./screenshots/09-configure-dl-fs-finance-modify-group.png)
 
-   ![Configure DL-FS-Operations-Modify group](./screenshots/11-configure-dl-fs-operations-modify-group.png)
+   ![DL-FS-IT-Modify with Domain local scope and Security type](./screenshots/10-configure-dl-fs-it-modify-group.png)
 
-   ![Configure DL-FS-Sales-Modify group](./screenshots/12-configure-dl-fs-sales-modify-group.png)
+   ![DL-FS-Operations-Modify with Domain local scope and Security type](./screenshots/11-configure-dl-fs-operations-modify-group.png)
+
+   ![DL-FS-Sales-Modify with Domain local scope and Security type](./screenshots/12-configure-dl-fs-sales-modify-group.png)
+
+   </details>
 
 5. **Optional.** Create the Domain Local security group `DL-FS-CorpAssets-Read` for a future `\\DC01\CorpAssets$` share.
 
@@ -126,17 +131,26 @@ User account → Global department group → Domain Local resource group → NTF
 
    ![HR inherited permissions converted to explicit](./screenshots/33-hr-inherited-permissions-converted-to-explicit.png)
 
-5. Remove both `CORP\Users` entries (**Read & execute** and **Special**) and `CREATOR OWNER`.
+5. Select the following entries one at a time and click **Remove**.
 
-   ![Select CORP Users Read Execute permission](./screenshots/34-select-corp-users-read-execute-permission.png)
+   - `CORP\Users` (**Read & execute**)
+   - `CREATOR OWNER` (**Full control**)
+   - `CORP\Users` (**Special**)
 
-   ![Select CREATOR OWNER permission](./screenshots/35-select-creator-owner-permission.png)
+   <details>
+   <summary>View the three NTFS entries to remove from the HR folder</summary>
 
-   ![Select CORP Users special permission](./screenshots/36-select-corp-users-special-permission.png)
+   ![The Read & execute entry for CORP\Users is selected for removal](./screenshots/34-select-corp-users-read-execute-permission.png)
 
-6. Keep **Full control** for SYSTEM and Administrators.
+   ![The Full control entry for CREATOR OWNER is selected for removal](./screenshots/35-select-creator-owner-permission.png)
 
-   ![HR broad user permissions removed](./screenshots/37-hr-broad-user-permissions-removed.png)
+   ![The Special entry for CORP\Users is selected for removal](./screenshots/36-select-corp-users-special-permission.png)
+
+   </details>
+
+6. Verify that only SYSTEM and Administrators remain, both with **Full control**.
+
+   ![Only SYSTEM and Administrators remain on the HR folder, both with Full control](./screenshots/37-hr-broad-user-permissions-removed.png)
 
 7. Choose **Add > Select a principal**. Enter `DL-FS-HR-Modify`, select **Check Names** and confirm the group with **OK**.
 
@@ -192,31 +206,21 @@ User account → Global department group → Domain Local resource group → NTF
 
    ![Finance hidden share created](./screenshots/51-finance-hidden-share-created.png)
 
-9. List the shares in elevated PowerShell on `DC01`.
-   
+9. On `DC01`, open PowerShell as administrator and run these commands.
+
    ```powershell
    Get-SmbShare
+   Get-SmbShareAccess -Name "Finance$"
+   icacls "C:\Shares\Departments\Finance"
    ```
-   
-   Verify that each departmental share points to its folder under `C:\Shares\Departments`.
 
-   ![Five department SMB shares verified](./screenshots/52-five-department-smb-shares-verified.png)
+10. Verify the share paths, SMB permissions and NTFS permissions before testing Finance access.
 
-10. Check both SMB and NTFS permissions before testing Finance access.
-    
-    ```powershell
-    Get-SmbShareAccess -Name "Finance$"
-    ```
-    
-    ```powershell
-    icacls "C:\Shares\Departments\Finance"
-    ```
-    
-    - **SMB** grants Administrators Full and Authenticated Users Change.
+    - Each of the five departmental shares points to its folder under `C:\Shares\Departments`.
+    - On the **Finance share**, Administrators have Full access and Authenticated Users have Change access.
+    - On the **Finance folder**, SYSTEM and Administrators have Full Control `(F)` and `CORP\DL-FS-Finance-Modify` has Modify `(M)`.
 
-    - **NTFS** grants SYSTEM and Administrators Full Control `(F)` and `CORP\DL-FS-Finance-Modify` Modify `(M)`.
-
-    ![Finance share and NTFS permissions verified](./screenshots/53-finance-share-and-ntfs-permissions-verified.png)
+    ![PowerShell lists all five departmental shares and their paths, then shows the Finance SMB and NTFS permissions](./screenshots/53-finance-share-and-ntfs-permissions-verified.png)
 
 ---
 
