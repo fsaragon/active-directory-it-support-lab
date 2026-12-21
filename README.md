@@ -185,7 +185,7 @@ I built an Active Directory environment using Windows Server 2022 and Windows 11
   </tr>
 </table>
 
-\- Used PowerShell to verify group nesting, SMB permissions and NTFS entries across all five departments.
+\- Used PowerShell to verify group nesting and NTFS permissions across all five departments.
 
 <table>
   <tr>
