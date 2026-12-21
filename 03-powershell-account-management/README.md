@@ -45,12 +45,15 @@ Run the script only in the `corp.local` lab.
 
 ## Step 2: Create and check the accounts
 
-1. Run the script in PowerShell. Enter a temporary password when prompted. Each new user must change it at first sign-in.
+1. Review the downloaded script and its source. If you trust it, unblock it and run it in PowerShell.
 
    ```powershell
    Set-Location C:\Lab03
+   Unblock-File .\Create-BulkUsers.ps1
    .\Create-BulkUsers.ps1
    ```
+
+   Enter a temporary password when prompted. Each new user must change it at first sign-in.
 
    If you see an error, check which accounts and group memberships already exist before trying again.
 
@@ -75,7 +78,7 @@ Run the script only in the `corp.local` lab.
 
    ![Five users in the Finance OU](./screenshots/34-finance-users-created-in-aduc.png)
 
-4. Next, compare one user’s group membership with the CSV. Double-click **Sarah Collins** in **Finance**. The **Member Of** tab should list `Finance-Users`.
+4. Next, compare one user’s group membership with the CSV. For example, double-click **Sarah Collins** in **Finance** and confirm that the **Member Of** tab lists `Finance-Users`.
 
    ![Sarah Collins belongs to Finance-Users](./screenshots/35-bulk-user-member-of-finance-users.png)
 
@@ -183,7 +186,7 @@ A service account lets a program run tasks like scheduled backups.
 
    ![Logon Hours on Tyler Foster’s Account tab](./screenshots/50-tyler-foster-account-tab.png)
 
-2. On **Sunday**, select the first six boxes (**midnight to 6 AM**).
+2. Select the first six boxes in the **Sunday** row. The dialog should show **Sunday from 12:00 AM to 6:00 AM**.
 
 3. Select **Logon Denied**, then **OK** and **Apply**.
 

@@ -151,4 +151,4 @@ corp.local
 - [Active Directory security groups](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups)
 - [Organizational unit design](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/Creating-an-Organizational-Unit-Design)
 
-[Next: PowerShell User Provisioning & Account Management ➔](../03-powershell-account-management/README.md)
+[Next: PowerShell & User Account Management ➔](../03-powershell-account-management/README.md)
