@@ -6,7 +6,7 @@ I ran a PowerShell provisioning script for 24 employee records across five depar
 
 ## Step 1: Prepare the files
 
-Complete [Lab 02](../02-active-directory-users-groups/README.md) first. Run the script only in the `corp.local` lab.
+Run the script only in the `corp.local` lab.
 
 1. Sign in to `DC01` as a domain administrator. Right-click **Windows PowerShell** and select **Run as administrator**.
 
