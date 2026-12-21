@@ -1,6 +1,6 @@
 # Lab 03: PowerShell & User Account Management
 
-I used PowerShell to create accounts from a list of 24 employees. The script reads the CSV file to find each person’s department and security group.
+I ran a PowerShell provisioning script for 24 employee records across five departments. The script uses the `Department` and `GroupName` fields in the CSV to select each user’s OU and security group.
 
 ---
 
