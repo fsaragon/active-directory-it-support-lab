@@ -1,6 +1,6 @@
 # Lab 02: Active Directory Users, Groups & OUs
 
-The directory was organized into five departments, each with its own OU and security group. Before automating account creation, I manually created an HR user and assigned group membership.
+I created an organizational unit (OU) and security group for each department, then added Hana Kim to `HR-Users`.
 
 ## Directory structure
 
@@ -27,45 +27,37 @@ corp.local
 
    ![Open ADUC from Server Manager](./screenshots/01-open-aduc-from-server-manager.png)
 
-2. Expand `corp.local` to view the existing containers.
-
    ![corp.local before OU creation](./screenshots/02-corp-local-before-ou-creation.png)
 
-3. Right-click `corp.local` and select **New > Organizational Unit**.
+2. Right-click `corp.local` and select **New > Organizational Unit**.
 
    ![Create Company OU menu](./screenshots/03-create-company-ou-menu.png)
 
-4. Enter `Company`, leave **Protect container from accidental deletion** checked and select **OK**.
+3. Create `Company`. Keep **Protect container from accidental deletion** enabled for all lab OUs.
 
    ![Create Company OU dialog](./screenshots/04-create-company-ou-dialog.png)
-
-5. Confirm that `Company` appears under the domain.
 
    ![Company OU created](./screenshots/05-company-ou-created.png)
 
 ### Child and departmental OUs
 
-1. Right-click `Company` and select **New > Organizational Unit**.
+1. Under `Company`, select **New > Organizational Unit** and name it `Departments`.
 
    ![Create Departments OU menu](./screenshots/06-create-departments-ou-menu.png)
 
-2. Enter `Departments`, keep accidental-deletion protection checked and select **OK**.
-
    ![Create Departments OU dialog](./screenshots/07-create-departments-ou-dialog.png)
 
-3. Repeat under `Company` for `Groups`, `Service Accounts`, `Workstations` and `Disabled Users`.
+2. Add `Groups`, `Service Accounts`, `Workstations` and `Disabled Users` under `Company`.
 
    ![Main child OUs created](./screenshots/08-main-child-ous-created.png)
 
-4. Right-click `Departments` and select **New > Organizational Unit**.
+3. Under `Departments`, create the `HR` OU.
 
    ![Create HR OU menu](./screenshots/09-create-hr-ou-menu.png)
 
-5. Enter `HR`, keep accidental-deletion protection checked and select **OK**.
-
    ![Create HR OU dialog](./screenshots/10-create-hr-ou-dialog.png)
 
-6. Repeat under `Departments` for `Finance`, `IT`, `Operations` and `Sales`. Confirm the layout matches the directory structure above.
+4. Add `Finance`, `IT`, `Operations` and `Sales` under `Departments`.
 
    ![Department OUs created](./screenshots/11-department-ous-created.png)
 
@@ -75,7 +67,7 @@ corp.local
 
    ![Create manual user menu](./screenshots/12-create-manual-user-menu.png)
 
-2. Enter the following details and select **Next**:
+2. Enter Hana Kim’s account details.
 
    - **First name:** Hana
    - **Last name:** Kim
@@ -84,29 +76,25 @@ corp.local
 
    ![Create manual user info](./screenshots/13-create-hana-kim-user-info.png)
 
-3. Enter and confirm a temporary lab password that meets the domain password policy. Check **User must change password at next logon**, leave the other options unchecked and select **Next**.
+3. Set a temporary password that meets domain policy. Check only **User must change password at next logon**.
 
    ![Create manual user password options](./screenshots/14-create-hana-kim-password-options.png)
 
-4. Review the summary and select **Finish**.
+4. Select **Finish** and verify that Hana Kim appears in the HR OU.
 
    ![Create manual user confirmation](./screenshots/15-create-hana-kim-confirmation.png)
 
-5. Verify Hana Kim appears in the HR OU.
-
    ![Manual user created in HR](./screenshots/16-hana-kim-created-in-hr.png)
 
-6. Open **Command Prompt** on DC01.
+5. Check the account in Command Prompt on `DC01`.
 
    ![Open Command Prompt](./screenshots/17-open-command-prompt.png)
-
-7. Run:
 
    ```cmd
    net user hkim /domain
    ```
 
-   Verify the account name is `hkim`, the full name is `Hana Kim` and **Account active** shows **Yes**. Under **Global Group memberships**, look for `Domain Users`.
+   Verify that `hkim` belongs to Hana Kim, **Account active** is **Yes** and **Global Group memberships** includes `Domain Users`.
 
    ![Verify manual user with net user](./screenshots/18-net-user-hkim-domain-verification.png)
 
@@ -116,7 +104,7 @@ corp.local
 
    ![Create HR-Users group menu](./screenshots/19-create-hr-users-group-menu.png)
 
-2. Configure the group and select **OK**:
+2. Configure `HR-Users`.
 
    - **Group name:** `HR-Users`
    - **Group scope:** Global
@@ -124,11 +112,9 @@ corp.local
 
    ![Create HR-Users group dialog](./screenshots/20-create-hr-users-group-dialog.png)
 
-3. Repeat for `Finance-Users`, `IT-Users`, `Operations-Users` and `Sales-Users`. Widen the **Name** and **Type** columns to verify all five groups are Global security groups.
+3. Use the same settings for `Finance-Users`, `IT-Users`, `Operations-Users` and `Sales-Users`.
 
    ![Five departmental groups listed in the Groups OU](./screenshots/21-department-security-groups-created.png)
-
-   The [full group list from Lab 06](../06-smb-ntfs-permissions/screenshots/15-resource-permission-groups-with-descriptions.png) shows the scope of all five `-Users` groups alongside the Domain Local groups created later.
 
 ## Step 4: Assign and verify group membership
 
@@ -136,19 +122,19 @@ corp.local
 
    ![HR-Users members tab before add](./screenshots/22-hr-users-members-tab-before-add.png)
 
-2. Confirm the location is `corp.local` and enter `hkim`.
+2. With `corp.local` selected, enter `hkim`.
 
    ![Add manual user to HR-Users typed](./screenshots/23-add-hkim-to-hr-users-typed.png)
 
-   Select **Check Names** and confirm Hana Kim (`hkim@corp.local`), then select **OK**.
+   Select **Check Names** to resolve `hkim` to Hana Kim (`hkim@corp.local`).
 
    ![Check names for manual user](./screenshots/24-add-hkim-to-hr-users-check-names.png)
 
-3. Confirm Hana Kim appears in the **Members** list and select **OK** to save.
+3. Save the change and verify that Hana Kim appears under **Members**.
 
    ![Manual user added to HR-Users](./screenshots/25-hana-kim-added-to-hr-users.png)
 
-4. Return to the HR OU, double-click Hana Kim and select **Member Of**. Verify `Domain Users` and `HR-Users` appear.
+4. In the HR OU, open **Hana Kim > Member Of** and verify `Domain Users` and `HR-Users`.
 
    ![Manual user member of HR-Users](./screenshots/26-hana-kim-member-of-hr-users.png)
 

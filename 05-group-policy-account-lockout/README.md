@@ -1,18 +1,18 @@
 # Lab 05: Group Policy & Account Lockout
 
-Group Policy was configured to lock domain accounts after three failed sign-in attempts. To test the policy, I triggered an account lockout, restored access through ADUC and verified successful sign-in.
+I configured a three-attempt lockout policy, triggered a lockout and restored Hana Kim’s access through ADUC.
 
 ---
 
 ## Step 1: Open the domain policy
 
-Use the domain-joined client from Lab 04. Have a separate administrator account and the test user's current password ready.
+Use the domain-joined workstation and a separate administrator account for recovery.
 
 1. On `DC01`, open **Server Manager > Tools > Group Policy Management**.
 
    ![Open Group Policy Management from DC01](./screenshots/59-open-group-policy-management-from-dc01.png)
 
-2. Expand the forest and **Domains > corp.local**.
+2. Expand the forest and open **Domains > corp.local**.
 
    ![Expand domain in Group Policy Management](./screenshots/60-expand-domain-in-group-policy-management.png)
 
@@ -22,7 +22,7 @@ Use the domain-joined client from Lab 04. Have a separate administrator account 
 
 ## Step 2: Configure the account lockout policy
 
-1. In Group Policy Management Editor, navigate to:
+1. In Group Policy Management Editor, open **Account Lockout Policy**.
    
    ```text
    Computer Configuration
@@ -35,11 +35,11 @@ Use the domain-joined client from Lab 04. Have a separate administrator account 
 
    ![Navigate to Account Lockout Policy](./screenshots/62-navigate-to-account-lockout-policy.png)
 
-2. Record the current settings. My threshold was `0 invalid logon attempts` (disabled). **Account lockout duration** and **Reset account lockout counter after** both showed **Not Defined**.
+2. Record the original settings. The threshold was `0` (lockout disabled), and both time settings were **Not Defined**.
 
    ![Account lockout policy settings before change](./screenshots/63-account-lockout-policy-settings-before-change.png)
 
-3. Open **Account lockout threshold**, check **Define this policy setting** if needed, then enter `3` invalid logon attempts and select **OK** or **Apply**.
+3. Open **Account lockout threshold**, enable **Define this policy setting** and set the threshold to `3` invalid attempts.
 
    ![Set account lockout threshold to 3](./screenshots/64-set-account-lockout-threshold-to-3.png)
 
@@ -47,7 +47,7 @@ Use the domain-joined client from Lab 04. Have a separate administrator account 
 
    ![Suggested lockout duration settings](./screenshots/65-suggested-lockout-duration-settings.png)
 
-5. Verify the resulting policy:
+5. Verify the policy settings.
    
    - **Account lockout threshold:** 3 invalid attempts
    - **Account lockout duration:** 30 minutes
@@ -55,11 +55,9 @@ Use the domain-joined client from Lab 04. Have a separate administrator account 
 
    ![Account lockout policy configured](./screenshots/66-account-lockout-policy-configured.png)
 
-The threshold sets the number of failed attempts allowed before lockout. The duration sets how long the account stays locked. The reset interval clears the failed-attempt counter after a period without failures.
-
 ## Step 3: Refresh Group Policy
 
-1. On `WIN11-CLIENT01`, open Command Prompt and run:
+1. Refresh Group Policy on `WIN11-CLIENT01` in Command Prompt.
    
    ```cmd
    gpupdate /force
@@ -67,11 +65,9 @@ The threshold sets the number of failed attempts allowed before lockout. The dur
 
    ![gpupdate force after lockout policy](./screenshots/67-gpupdate-force-after-lockout-policy.png)
 
-2. Repeat on `DC01` and confirm the update completes.
+2. Repeat on `DC01`, which enforces the domain lockout policy.
 
    ![gpupdate force on DC01 after lockout policy](./screenshots/68-gpupdate-force-on-dc01-after-lockout-policy.png)
-
-The domain controller enforces domain account lockout policy.
 
 ## Step 4: Test account lockout
 
@@ -81,7 +77,7 @@ On the client, attempt to sign in as `CORP\hkim` using an incorrect password thr
 
 ## Step 5: Unlock the account
 
-1. On `DC01`, open ADUC, locate `Company > Departments > HR > Hana Kim`, and open **Properties**.
+1. On `DC01`, open Hana Kim’s properties in **ADUC > Company > Departments > HR**.
 
    ![Open hkim properties for unlock](./screenshots/70-open-hkim-properties-for-unlock.png)
 
@@ -95,21 +91,17 @@ On the client, attempt to sign in as `CORP\hkim` using an incorrect password thr
 
 ## Step 6: Verify sign-in after recovery
 
-1. Return to the client and sign in as `CORP\hkim` using the correct password.
+1. On `WIN11-CLIENT01`, sign in as `CORP\hkim` with the correct password.
 
    ![hkim sign-in after unlock password entered](./screenshots/73-hkim-sign-in-after-unlock-password-entered.png)
-
-2. Wait for the user profile to load.
 
    ![hkim welcome after unlock](./screenshots/74-hkim-welcome-after-unlock.png)
 
    ![Windows 11 desktop after sign-in](./screenshots/75-hkim-desktop-after-unlock.png)
 
-   Once the desktop loads, run `whoami` in Command Prompt to verify the signed-in account.
+2. In Command Prompt, verify that `whoami` returns `corp\hkim`.
 
    ![The whoami command returns corp\hkim after the unlock](./screenshots/76-hkim-whoami-sign-in.png)
-
-Investigate repeated lockouts before unlocking again. Restore the previous policy after testing if needed.
 
 ---
 
