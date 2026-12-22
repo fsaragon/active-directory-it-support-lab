@@ -185,7 +185,7 @@ I built an Active Directory environment using Windows Server 2022 and Windows 11
   </tr>
 </table>
 
-\- Created, edited and deleted a file in the Finance share. Verified that the HR account could open the HR share but could not access Finance.
+\- Created, edited and deleted a file in the Finance share. Verified that the HR account could open the HR share but was denied access to the Finance share, consistent with the principle of least privilege.
 
 <table>
   <tr>
