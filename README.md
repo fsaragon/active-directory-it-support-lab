@@ -172,7 +172,9 @@ I built an Active Directory environment using Windows Server 2022 and Windows 11
 
 ### 06. [SMB File Shares & NTFS Permissions ➔](06-smb-ntfs-permissions/README.md)
 
-\- Created **five departmental SMB shares** using AGDLP. Resolved a Finance user’s “Access Denied” error by correcting group membership.
+#### Restoring Finance access
+
+Created **five departmental SMB shares** using AGDLP. Resolved a Finance user’s “Access Denied” error by correcting group membership.
 
 <table>
   <tr>
@@ -185,7 +187,9 @@ I built an Active Directory environment using Windows Server 2022 and Windows 11
   </tr>
 </table>
 
-\- Confirmed the Finance user could create, edit and delete a file. Verified that the HR account could open the HR share but was denied access to the Finance share, consistent with the principle of least privilege.
+#### Testing access for Finance and HR
+
+Confirmed the Finance user could create, edit and delete a file. Verified that the HR account could open the HR share but was denied access to the Finance share, consistent with the principle of least privilege.
 
 <table>
   <tr>
@@ -198,7 +202,9 @@ I built an Active Directory environment using Windows Server 2022 and Windows 11
   </tr>
 </table>
 
-\- Used PowerShell to verify group nesting and NTFS permissions across all five departments.
+#### Checking all five departments
+
+Used PowerShell to verify group nesting and NTFS permissions across all five departments.
 
 <table>
   <tr>
