@@ -172,7 +172,7 @@ I built an Active Directory environment using Windows Server 2022 and Windows 11
 
 ### 06. [SMB File Shares & NTFS Permissions ➔](06-smb-ntfs-permissions/README.md)
 
-\- Created **five departmental SMB shares** using AGDLP. Resolved a simulated Finance access denial by adding `Finance-Users` to `DL-FS-Finance-Modify`, which already had NTFS Modify permission on the folder.
+\- Created **five departmental SMB shares** and used AGDLP to manage access. In a simulated support case, I traced an “Access Denied” error on the Finance share to a missing group membership. Adding `Finance-Users` to `DL-FS-Finance-Modify` restored the user’s access.
 
 <table>
   <tr>
