@@ -15,16 +15,16 @@ I built an Active Directory environment using Windows Server 2022 and Windows 11
 
 ### 01. [Domain Controller & DNS ➔](01-domain-controller-dns/README.md)
 
-\- Deployed AD DS and DNS on `DC01` with a static IP address. Verified that `corp.local` and `dc01.corp.local` both resolved to `10.1.10.2` using `nslookup`.
+\- Deployed AD DS and DNS on `DC01` with a static IP address of `10.1.10.2`. Verified that DNS Manager listed the `corp.local` and `_msdcs.corp.local` forward lookup zones.
 
 <table>
   <tr>
     <th width="51%">AD DS and DNS roles</th>
-    <th width="49%">DNS lookup results</th>
+    <th width="49%">Forward lookup zones</th>
   </tr>
   <tr>
     <td align="center" valign="middle" width="51%"><a href="01-domain-controller-dns/screenshots/34-server-manager-ad-ds-dns-roles.png"><img src="01-domain-controller-dns/screenshots/34-server-manager-ad-ds-dns-roles.png" width="100%" alt="Server Manager lists AD DS and DNS under Roles and Server Groups."></a></td>
-    <td align="center" valign="middle" width="49%"><a href="01-domain-controller-dns/screenshots/44-client-nslookup-after-fix.png"><img src="01-domain-controller-dns/screenshots/44-client-nslookup-after-fix.png" width="100%" alt="After the DNS cache is cleared, nslookup resolves corp.local and dc01.corp.local to 10.1.10.2."></a></td>
+    <td align="center" valign="middle" width="49%"><a href="01-domain-controller-dns/screenshots/38-dns-forward-lookup-zone-corp-local.png"><img src="01-domain-controller-dns/screenshots/38-dns-forward-lookup-zone-corp-local.png" width="100%" alt="DNS Manager shows _msdcs.corp.local and corp.local under Forward Lookup Zones on DC01."></a></td>
   </tr>
 </table>
 
@@ -103,7 +103,20 @@ I built an Active Directory environment using Windows Server 2022 and Windows 11
 
 ### 04. [Windows Domain Join & Remote Desktop ➔](04-domain-join-remote-desktop/README.md)
 
-\- Resolved a simulated domain join failure by diagnosing incorrect client DNS with `ipconfig /all` and `nslookup`. Changed DNS from `8.8.8.8` to `10.1.10.2`, joined `corp.local` and verified domain sign-in.
+\- Diagnosed a simulated domain join failure with `ipconfig /all` and `nslookup`. After changing the workstation’s DNS server from `8.8.8.8` to `10.1.10.2`, I verified that `corp.local` and `dc01.corp.local` both resolved to `10.1.10.2`.
+
+<table>
+  <tr>
+    <th width="52%">Before the DNS fix</th>
+    <th width="48%">After the DNS fix</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="52%"><a href="04-domain-join-remote-desktop/screenshots/16-nslookup-dc01-corp-local-fails-wrong-dns.png"><img src="04-domain-join-remote-desktop/screenshots/16-nslookup-dc01-corp-local-fails-wrong-dns.png" width="100%" alt="Both nslookup queries return No response from server with DNS set to 8.8.8.8."></a></td>
+    <td align="center" valign="middle" width="48%"><a href="04-domain-join-remote-desktop/screenshots/23-client-nslookup-after-fix.png"><img src="04-domain-join-remote-desktop/screenshots/23-client-nslookup-after-fix.png" width="100%" alt="After the DNS change, nslookup resolves corp.local and dc01.corp.local to 10.1.10.2."></a></td>
+  </tr>
+</table>
+
+\- Joined `WIN11-CLIENT01` to `corp.local` and verified domain sign-in as `CORP\hkim`.
 
 <table>
   <tr>
