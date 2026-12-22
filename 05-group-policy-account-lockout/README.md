@@ -41,6 +41,8 @@ The lockout test runs on `WIN11-CLIENT01` as `CORP\hkim`. The unlock runs in ADU
 
 3. Open **Account lockout threshold**, enable **Define this policy setting** and set the threshold to `3` invalid attempts. Select **OK**.
 
+   I chose three attempts so I could quickly trigger a lockout and test account recovery in the lab.
+
    ![Set account lockout threshold to 3](./screenshots/64-set-account-lockout-threshold-to-3.png)
 
 4. In **Suggested Value Changes**, confirm both settings are **30 minutes** and select **OK**.
@@ -105,9 +107,5 @@ On the client, attempt to sign in as `CORP\hkim` using an incorrect password thr
 
 - Configured a three-attempt lockout threshold, reproduced the lockout and unlocked Hana Kim’s account in ADUC.
 - Confirmed the recovered session belonged to `corp\hkim` using `whoami`.
-
-## References
-
-- [Account lockout threshold guidance](https://learn.microsoft.com/en-us/services-hub/health/remediation-steps-ad/set-the-account-lockout-threshold-to-the-recommended-value)
 
 [Next: SMB File Shares & NTFS Permissions ➔](../06-smb-ntfs-permissions/README.md)
