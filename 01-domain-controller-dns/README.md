@@ -220,7 +220,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
    ![DNS Forward Lookup Zones showing corp.local and _msdcs.corp.local](./screenshots/38-dns-forward-lookup-zone-corp-local.png)
 
-3. In `corp.local`, check that both the domain and `DC01` point to `10.1.10.2`. The workstation uses this address to reach `DC01`. The other address, `10.0.2.15`, belongs to the server’s NAT adapter.
+3. In `corp.local`, check that both the domain and `DC01` point to `10.1.10.2`.
 
 4. After configuring the workstation’s DNS settings in [Lab 04, Step 5](../04-domain-join-remote-desktop/README.md#step-5-correct-dns-and-retest), run the following commands on `WIN11-CLIENT01`.
 
@@ -245,7 +245,6 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
 - [Install AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-)
 - [DNS client settings](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/best-practices-for-dns-client-settings)
-- [DNS registration on multihomed domain controllers](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/unwanted-nic-registered-dns-mulithomed-dc)
 - [VirtualBox networking](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/networkingdetails.html)
 
 [Next: Active Directory Users, Groups & OUs ➔](../02-active-directory-users-groups/README.md)

@@ -119,7 +119,7 @@ The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS
    nslookup dc01.corp.local
    ```
 
-   **Server** identifies the DNS resolver. For each query, verify that the **Address** below **Name** is `10.1.10.2`. If either answer includes the NAT address, recheck the `DC01` records in [Lab 01, Step 8](../01-domain-controller-dns/README.md#step-8-configure-and-verify-dns).
+   **Server** identifies the DNS resolver. For each query, verify that the **Address** below **Name** is `10.1.10.2`.
 
    ![PowerShell shows both names resolving to 10.1.10.2 after the DNS correction](../01-domain-controller-dns/screenshots/44-client-nslookup-after-fix.png)
 
