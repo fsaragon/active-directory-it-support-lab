@@ -133,8 +133,6 @@ The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS
 
    ![Enter corp.local domain after DNS fix](./screenshots/27-enter-corp-local-domain-after-dns-fix.png)
 
-   If Windows still can’t contact a domain controller, run `ping /4 dc01.corp.local`. For timeouts, check network connectivity and ICMP rules.
-
 3. Enter credentials for an account authorized to join the computer to the domain and select **OK**.
 
    ![Domain join credentials after DNS fix](./screenshots/28-domain-join-credentials-after-dns-fix.png)
