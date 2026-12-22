@@ -121,7 +121,7 @@ The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS
 
    **Server** identifies the DNS resolver. For each query, verify that the **Address** below **Name** is `10.1.10.2`.
 
-   ![PowerShell shows both names resolving to 10.1.10.2 after the DNS correction](../01-domain-controller-dns/screenshots/44-client-nslookup-after-fix.png)
+   ![PowerShell shows both names resolving to 10.1.10.2 after the DNS correction](./screenshots/23-client-nslookup-after-fix.png)
 
 ## Step 6: Join the domain
 

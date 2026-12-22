@@ -210,7 +210,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
 ---
 
-## Step 8: Verify DNS on DC01
+## Step 8: Verify the forward lookup zones on DC01
 
 1. In **Server Manager**, select **Tools > DNS**.
 
@@ -219,8 +219,6 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 2. Expand **DC01 > Forward Lookup Zones** and verify that `_msdcs.corp.local` and `corp.local` exist.
 
    ![DNS Forward Lookup Zones showing corp.local and _msdcs.corp.local](./screenshots/38-dns-forward-lookup-zone-corp-local.png)
-
-3. Open `corp.local` and verify that the **Host (A)** records for **(same as parent folder)** and `DC01` both point to `10.1.10.2`.
 
 ---
 
