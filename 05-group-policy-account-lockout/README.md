@@ -59,7 +59,7 @@ The lockout test runs on `WIN11-CLIENT01` as `CORP\hkim`. The unlock runs in ADU
 
 ## Step 3: Refresh Group Policy
 
-1. Refresh Group Policy on `WIN11-CLIENT01` in Command Prompt.
+1. On `WIN11-CLIENT01`, sign in as `CORP\hkim`. Open Command Prompt and run the following command.
    
    ```cmd
    gpupdate /force
@@ -67,13 +67,13 @@ The lockout test runs on `WIN11-CLIENT01` as `CORP\hkim`. The unlock runs in ADU
 
    ![gpupdate force after lockout policy](./screenshots/67-gpupdate-force-after-lockout-policy.png)
 
-2. Repeat on `DC01`, which enforces the domain lockout policy. Verify that both **Computer Policy** and **User Policy** updated successfully on each machine.
+2. Run `gpupdate /force` in Command Prompt on `DC01`, which enforces the domain lockout policy. Verify that both **Computer Policy** and **User Policy** updated successfully on each machine.
 
    ![gpupdate force on DC01 after lockout policy](./screenshots/68-gpupdate-force-on-dc01-after-lockout-policy.png)
 
 ## Step 4: Test account lockout
 
-On the client, attempt to sign in as `CORP\hkim` using an incorrect password three times. The lockout message may appear on a subsequent sign-in attempt.
+Sign out of `WIN11-CLIENT01`. At the sign-in screen, select **Hana Kim** or choose **Other user** and enter `CORP\hkim`. Enter an incorrect password three times. The lockout message may appear on a subsequent sign-in attempt.
 
 ![hkim account locked after invalid passwords](./screenshots/69-hkim-account-locked-after-invalid-passwords.png)
 

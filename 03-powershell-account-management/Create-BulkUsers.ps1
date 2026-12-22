@@ -21,6 +21,6 @@ foreach ($User in $Users) {
         ChangePasswordAtLogon = $true
     }
 
-    New-ADUser @UserProperties
-    Add-ADGroupMember -Identity $User.GroupName -Members $User.Username
+    $NewUser = New-ADUser @UserProperties -PassThru -ErrorAction Stop
+    Add-ADGroupMember -Identity $User.GroupName -Members $NewUser -ErrorAction Stop
 }
