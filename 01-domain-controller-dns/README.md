@@ -210,7 +210,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
 ---
 
-## Step 8: Configure and verify DNS
+## Step 8: Verify DNS on DC01
 
 1. In **Server Manager**, select **Tools > DNS**.
 
@@ -220,26 +220,14 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
    ![DNS Forward Lookup Zones showing corp.local and _msdcs.corp.local](./screenshots/38-dns-forward-lookup-zone-corp-local.png)
 
-3. In `corp.local`, check that both the domain and `DC01` point to `10.1.10.2`.
-
-4. After configuring the workstation’s DNS settings in [Lab 04, Step 5](../04-domain-join-remote-desktop/README.md#step-5-correct-dns-and-retest), run the following commands on `WIN11-CLIENT01`.
-
-   ```powershell
-   ipconfig /flushdns
-   nslookup corp.local
-   nslookup dc01.corp.local
-   ```
-
-5. Verify that both names resolve to `10.1.10.2`.
-
-   ![Both corp.local and dc01.corp.local resolve to 10.1.10.2.](./screenshots/44-client-nslookup-after-fix.png)
+3. Open `corp.local` and verify that the **Host (A)** records for **(same as parent folder)** and `DC01` both point to `10.1.10.2`.
 
 ---
 
 ## Results
 
 - Verified DC01 as the first domain controller and Global Catalog for `corp.local`.
-- Verified that `corp.local` and `dc01.corp.local` both resolved to `10.1.10.2`.
+- Confirmed that DNS Manager lists both forward lookup zones, `corp.local` and `_msdcs.corp.local`.
 
 ## References
 
