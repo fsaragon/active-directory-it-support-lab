@@ -174,7 +174,7 @@ I built an Active Directory environment using Windows Server 2022 and Windows 11
 
 #### Restoring Finance access
 
-Created **five departmental SMB shares** using AGDLP. Resolved a Finance user’s “Access Denied” error by correcting group membership.
+\- Created **five departmental SMB shares** using AGDLP. Resolved a Finance user’s “Access Denied” error by correcting group membership.
 
 <table>
   <tr>
@@ -189,7 +189,7 @@ Created **five departmental SMB shares** using AGDLP. Resolved a Finance user’
 
 #### Testing access for Finance and HR
 
-Confirmed the Finance user could create, edit and delete a file. Verified that the HR account could open the HR share but was denied access to the Finance share, consistent with the principle of least privilege.
+\- Confirmed the Finance user could create, edit and delete a file. Verified that the HR account could open the HR share but was denied access to the Finance share, consistent with the principle of least privilege.
 
 <table>
   <tr>
@@ -204,7 +204,7 @@ Confirmed the Finance user could create, edit and delete a file. Verified that t
 
 #### Checking all five departments
 
-Used PowerShell to verify group nesting and NTFS permissions across all five departments.
+\- Used PowerShell to verify group nesting and NTFS permissions across all five departments.
 
 <table>
   <tr>
