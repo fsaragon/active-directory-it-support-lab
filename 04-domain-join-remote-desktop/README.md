@@ -20,7 +20,7 @@ Incorrect DNS settings prevented the Windows 11 workstation from joining `corp.l
 
    ![DC01 ipconfig command](./screenshots/01-dc01-ipconfig-command.png)
 
-2. Verify that **AD-Lab Network** uses `10.1.10.2`. After promotion, `DC01` used loopback (`::1` and `127.0.0.1`) for its own DNS queries. Clients use `10.1.10.2`.
+2. Verify that **AD-Lab Network** uses `10.1.10.2`. After promotion, the AD-Lab adapter on `DC01` listed `::1` and `127.0.0.1` as its DNS servers. Clients use `10.1.10.2`.
 
    ![DC01 uses 10.1.10.2 on AD-Lab and lists the loopback addresses for DNS](./screenshots/02-dc01-ad-lab-ipconfig-verification.png)
 
@@ -133,7 +133,7 @@ The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS
 
    ![Enter corp.local domain after DNS fix](./screenshots/27-enter-corp-local-domain-after-dns-fix.png)
 
-3. Enter credentials for an account authorized to join the computer to the domain and select **OK**.
+3. Enter the credentials for `CORP\Administrator` and select **OK**.
 
    ![Domain join credentials after DNS fix](./screenshots/28-domain-join-credentials-after-dns-fix.png)
 
@@ -141,7 +141,7 @@ The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS
 
    ![Domain join success message](./screenshots/29-domain-join-success-message.png)
 
-5. Select **OK** on the restart notice and close **System Properties**. Save any open work and select **Restart Now** to complete the join.
+5. Select **OK** on the restart notice, close **System Properties** and select **Restart Now** to complete the join.
 
    ![Restart now prompt after domain join](./screenshots/31-restart-now-prompt-after-domain-join.png)
 
@@ -183,7 +183,7 @@ The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS
 
    ![Remote Desktop off before enable](./screenshots/43-remote-desktop-off-before-enable.png)
 
-3. Enter administrator credentials at the User Account Control (UAC) prompt and confirm the change.
+3. Enter the credentials for `CORP\Administrator` at the User Account Control (UAC) prompt and confirm the change.
 
    ![UAC admin credentials enable Remote Desktop](./screenshots/44-uac-admin-credentials-enable-remote-desktop.png)
 
@@ -195,7 +195,7 @@ The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS
 
 ## Step 10: Authorize the IT security group
 
-1. Select **Add** and approve the UAC prompt with administrator credentials.
+1. Select **Add** and approve the UAC prompt using `CORP\Administrator`.
 
    ![Remote Desktop Users click Add](./screenshots/47-remote-desktop-users-click-add.png)
 
@@ -227,7 +227,7 @@ The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS
 
    ![RDP admin credentials entered](./screenshots/54-rdp-admin-credentials-entered.png)
 
-4. Review the session warning. Select **Yes** only if it’s safe to disconnect the signed-in lab user.
+4. Windows displayed a warning that the existing user session would be disconnected. Select **Yes** to continue the RDP connection.
 
    ![RDP another user signed in warning](./screenshots/55-rdp-another-user-signed-in-warning.png)
 

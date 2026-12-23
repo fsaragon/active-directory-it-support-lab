@@ -88,7 +88,7 @@ I built an Active Directory environment using Windows Server 2022 and Windows 11
 
 <table>
   <tr>
-    <th width="47%">Backup service account</th>
+    <th width="47%">Service account creation</th>
     <th width="53%">Sign-in hours</th>
   </tr>
   <tr>
@@ -204,7 +204,7 @@ I built an Active Directory environment using Windows Server 2022 and Windows 11
 
 #### Checking all five departments
 
-\- Used PowerShell to verify group nesting and NTFS permissions across all five departments.
+\- Used PowerShell to verify group nesting and NTFS Modify permissions across all five departments.
 
 <table>
   <tr>

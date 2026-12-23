@@ -33,7 +33,7 @@ corp.local
 
    ![Create Company OU menu](./screenshots/03-create-company-ou-menu.png)
 
-3. Create `Company`. Keep **Protect container from accidental deletion** enabled for all lab OUs.
+3. Create `Company` with **Protect container from accidental deletion** enabled.
 
    ![Create Company OU dialog](./screenshots/04-create-company-ou-dialog.png)
 
@@ -112,7 +112,7 @@ corp.local
 
    ![Create HR-Users group dialog](./screenshots/20-create-hr-users-group-dialog.png)
 
-3. Use the same settings for `Finance-Users`, `IT-Users`, `Operations-Users` and `Sales-Users`.
+3. Create `Finance-Users`, `IT-Users`, `Operations-Users` and `Sales-Users` using the same group scope and type.
 
    ![Five departmental groups listed in the Groups OU](./screenshots/21-department-security-groups-created.png)
 
