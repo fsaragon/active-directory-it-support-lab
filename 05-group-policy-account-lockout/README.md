@@ -73,7 +73,7 @@ The lockout test runs on `WIN11-CLIENT01` as `CORP\hkim`. The unlock runs in ADU
 
 ## Step 4: Test account lockout
 
-Sign out of `WIN11-CLIENT01`. At the sign-in screen, select **Hana Kim** or choose **Other user** and enter `CORP\hkim`. Enter an incorrect password three times. The lockout message may appear on a subsequent sign-in attempt.
+Sign out of `WIN11-CLIENT01`. At the sign-in screen, select **Hana Kim** and enter an incorrect password three times. Verify that Windows reports the account lockout.
 
 ![hkim account locked after invalid passwords](./screenshots/69-hkim-account-locked-after-invalid-passwords.png)
 
@@ -87,7 +87,7 @@ Sign out of `WIN11-CLIENT01`. At the sign-in screen, select **Hana Kim** or choo
 
    ![hkim account locked in ADUC](./screenshots/71-hkim-account-locked-in-aduc.png)
 
-3. Select **Unlock account**, then **Apply** or **OK**.
+3. Select **Unlock account**, then **Apply**.
 
    ![Unlock hkim account click Apply](./screenshots/72-unlock-hkim-account-click-apply.png)
 

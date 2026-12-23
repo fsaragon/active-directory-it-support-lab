@@ -12,8 +12,6 @@ I set up a Windows Server 2022 VM and a Windows 11 Pro VM in VirtualBox for the 
 - [Windows Server 2022 Evaluation ISO](https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022) and [Windows 11 x64 ISO](https://www.microsoft.com/en-us/software-download/windows11) with a valid Pro license
 - Lab-only passwords and security answers
 
-I recommend 24 GB of host RAM to run both VMs alongside other applications.
-
 ---
 
 ## Step 1: Create the Windows Server 2022 virtual machine
@@ -72,9 +70,6 @@ The VirtualBox name and Windows hostname are separate. Set the server hostname i
 
 5. On restart, boot from the virtual disk.
 
-> [!TIP]
-> If Windows Setup starts again, power off the VM and eject the ISO under **Settings > Storage**. Leave `DC01.vdi` attached.
-
 ## Step 3: Complete Windows Server sign-in and verify Server Manager
 
 1. On **Customize settings**, set a strong lab-only password for the local `Administrator` account.
@@ -108,7 +103,7 @@ The VirtualBox name and Windows hostname are separate. Set the server hostname i
 
    ![WIN11-CLIENT01 name, ISO and unattended installation disabled](./screenshots/13-win11-name-iso-skip-unattended.png)
 
-   VirtualBox may detect Windows 11 Home. Choose Pro during installation for Active Directory domain join.
+   VirtualBox initially detected Windows 11 Home. I selected Pro during installation to support Active Directory domain join.
 
 2. Under **Specify virtual hardware**, set **Base Memory** to `4096 MB`, assign `2` CPUs and enable **Use EFI**.
 
@@ -117,7 +112,7 @@ The VirtualBox name and Windows hostname are separate. Set the server hostname i
 3. Under **Specify virtual hard disk**, select **Create a New Virtual Hard Disk**.
 
    - **Location:** Default `WIN11-CLIENT01.vdi` path
-   - **Disk Size:** `80 GB` recommended. Windows 11 requires at least `64 GB`. The original lab VM used `60 GB`.
+   - **Disk Size:** `60 GB`
    - **Hard Disk File Type and Format:** VDI (VirtualBox Disk Image)
    - **Pre-allocate Full Size:** Unchecked
 
@@ -127,8 +122,6 @@ The VirtualBox name and Windows hostname are separate. Set the server hostname i
 
    ![WIN11-CLIENT01 virtual machine summary](./screenshots/16-win11-vm-summary.png)
 
-   To adjust firmware settings, power off the VM and open **Settings > System > Motherboard** in **Expert** mode.
-
 ## Step 5: Install Windows 11 Pro
 
 1. Boot `WIN11-CLIENT01` from the Windows 11 ISO.
@@ -137,11 +130,11 @@ The VirtualBox name and Windows hostname are separate. Set the server hostname i
 
    ![Windows 11 install option selected](./screenshots/17-windows-11-install-option.png)
 
-3. Enter a Windows 11 Pro key or choose **I don’t have a product key** to activate later with a valid license.
+3. Select **I don’t have a product key**.
 
    ![Windows 11 product key screen with I don’t have a product key option](./screenshots/18-windows-11-product-key.png)
 
-4. Select **Windows 11 Pro** or verify that the product key selected it automatically.
+4. Select **Windows 11 Pro**.
 
    ![Windows 11 Pro selected](./screenshots/19-windows-11-pro-selected.png)
 
@@ -202,8 +195,6 @@ With both VMs powered off, open **Settings > Network > Adapter 1** for each VM. 
 ## Results
 
 - Verified both operating systems boot successfully, the local accounts are accessible and both VMs use NAT for initial setup.
-
-Before continuing, eject any remaining installation ISOs, install Windows updates and confirm the client hostname is `WIN11-CLIENT01`.
 
 ## References
 

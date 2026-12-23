@@ -147,7 +147,7 @@ The client had no default gateway to reach `8.8.8.8`. It needed the internal DNS
 
 ## Step 7: Verify domain authentication
 
-1. Select **Other user** and sign in as `CORP\hkim`. Change the password if prompted.
+1. Select **Other user** and sign in as `CORP\hkim`.
 
    ![Domain user sign-in hkim](./screenshots/32-domain-user-sign-in-hkim.png)
 
