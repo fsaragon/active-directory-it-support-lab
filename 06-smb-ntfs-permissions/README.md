@@ -51,7 +51,7 @@ User account → Global department group → Domain Local resource group → NTF
 
    </details>
 
-5. **Optional.** Create the Domain Local security group `DL-FS-CorpAssets-Read` for a future `\\DC01\CorpAssets$` share.
+5. Create `DL-FS-CorpAssets-Read` in preparation for a future shared resource.
 
    ![Creating the optional DL-FS-CorpAssets-Read security group](./screenshots/13-configure-dl-fs-corpassets-read-group.png)
 
@@ -83,7 +83,7 @@ User account → Global department group → Domain Local resource group → NTF
 
 4. Repeat for IT, Operations and Sales. **Leave `DL-FS-Finance-Modify` empty until Step 7** to reproduce the access issue.
 
-### Optional: CorpAssets resource group
+### CorpAssets resource group
 
 1. In `DL-FS-CorpAssets-Read`, open **Properties > Members > Add**. Enter the five departmental `-Users` groups, separated by semicolons.
 
@@ -288,7 +288,7 @@ Sign out of `WIN11-CLIENT01` and sign back in as `CORP\lmorgan` to refresh group
 
    ![Finance share access restored](./screenshots/65-finance-share-access-restored.png)
 
-2. In File Explorer, enable **View > Show > File name extensions**. In the share, select **New > Text Document** and name the file `finance-access-test.txt`.
+2. In the Finance share, select **New > Text Document** and name the file `finance-access-test.txt`.
 
    ![Finance user create text document](./screenshots/66-finance-user-create-text-document.png)
 

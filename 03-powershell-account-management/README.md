@@ -36,26 +36,16 @@ Run the script only in the `corp.local` lab.
 
    ![PowerShell lists 24 employees across five departments](./screenshots/29-verify-bulk-users-csv-import.png)
 
-   Count the rows and unique usernames. Both commands should return `24`.
-
-   ```powershell
-   $rows.Count
-   ($rows.Username | Sort-Object -Unique).Count
-   ```
-
 ## Step 2: Create and check the accounts
 
-1. Review the downloaded script and its source. If you trust it, unblock it and run it in PowerShell.
+1. Review the script and run it in PowerShell.
 
    ```powershell
    Set-Location C:\Lab03
-   Unblock-File .\Create-BulkUsers.ps1
    .\Create-BulkUsers.ps1
    ```
 
    Enter a temporary password when prompted. Each new user must change it at first sign-in.
-
-   If you see an error, check which accounts and group memberships already exist before trying again.
 
    <details>
    <summary>Original script screenshots</summary>
@@ -84,26 +74,6 @@ Run the script only in the `corp.local` lab.
 3. Compare one user’s group membership with the CSV. For example, double-click **Sarah Collins** in **Finance** and confirm that the **Member Of** tab lists `Finance-Users`.
 
    ![Sarah Collins belongs to Finance-Users](./screenshots/35-bulk-user-member-of-finance-users.png)
-
-   <details>
-   <summary>Optional PowerShell check for all 24 accounts</summary>
-
-   Run this before Step 4. The last two lines should show `Found: 24` and `Enabled: 24`.
-
-   ```powershell
-   $rows = Import-Csv 'C:\Lab03\bulk-users.csv' -ErrorAction Stop
-   $accounts = foreach ($row in $rows) {
-       Get-ADUser -Identity $row.Username -ErrorAction Stop
-   }
-   $accounts | Sort-Object SamAccountName |
-       Format-Table SamAccountName, Enabled, DistinguishedName -AutoSize
-   "Found: $(@($accounts).Count)"
-   "Enabled: $(@($accounts | Where-Object { $_.Enabled }).Count)"
-   ```
-
-   The table shows each account’s username, status and location. After you disable Austin Bell in Step 4, expect `Enabled: 23`.
-
-   </details>
 
 ---
 

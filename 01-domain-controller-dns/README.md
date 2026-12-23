@@ -36,7 +36,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
    ![VirtualBox menu for sending Ctrl-Alt-Del to the server](./screenshots/03-dc01-lock-screen-ctrl-alt-delete.png)
 
-2. In **Server Manager > Local Server**, check **Computer name**. Skip the rename if it already shows `DC01`.
+2. In **Server Manager > Local Server**, check **Computer name**.
 
    ![Server Manager dashboard with Local Server highlighted](./screenshots/04-server-manager-dashboard-local-server-highlighted.png)
 
