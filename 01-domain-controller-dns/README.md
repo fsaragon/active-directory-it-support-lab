@@ -123,7 +123,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
    ![Add Roles and Features menu option](./screenshots/20-add-roles-and-features-menu-option.png)
 
-   On **Before you begin**, review the prerequisites and select **Next**.
+   On **Before you begin**, select **Next**.
 
    ![Add Roles and Features Wizard before you begin page](./screenshots/21-add-roles-and-features-before-you-begin.png)
 
@@ -136,7 +136,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
    ![Add required features for Active Directory Domain Services](./screenshots/22-add-ad-ds-required-features.png)
 
-3. Keep the default **Features**, review the **AD DS** page and continue to **Confirmation**.
+3. Continue through the **AD DS** page to **Confirmation**.
 
    ![Active Directory Domain Services information page](./screenshots/23-active-directory-domain-services-info-page.png)
 
@@ -162,7 +162,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
    - **Global Catalog (GC):** Checked (required for the first domain controller)
    - **Read only domain controller (RODC):** Unchecked
 
-   Set and securely store a unique Directory Services Restore Mode (DSRM) recovery password.
+   Set the Directory Services Restore Mode (DSRM) recovery password.
 
    ![Domain Controller options showing Windows Server 2016 functional levels, DNS and Global Catalog](./screenshots/28-domain-controller-options.png)
 
@@ -178,9 +178,7 @@ Use the VMs from [Environment Setup](../environment-setup/README.md).
 
    ![Additional Options page showing NetBIOS name CORP](./screenshots/30-additional-options-netbios-corp.png)
 
-5. Keep the default database, log and SYSVOL paths. Review the settings on **Review Options**.
-
-6. Review the warnings under **Prerequisites Check**. The static IP warning mentions IPv4 and IPv6 without naming an adapter. Confirm that `AD-Lab Network` uses `10.1.10.2` and only NAT uses DHCP for IPv4.
+5. The prerequisite checks passed with a static IP warning. The AD-Lab adapter had already been configured with `10.1.10.2`, while the NAT adapter used DHCP for IPv4.
 
    ![Prerequisites check passed with warnings about cryptography, IP addressing and DNS delegation](./screenshots/31-prerequisites-check-passed.png)
 

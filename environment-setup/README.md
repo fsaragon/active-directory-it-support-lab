@@ -5,12 +5,10 @@ I set up a Windows Server 2022 VM and a Windows 11 Pro VM in VirtualBox for the 
 - `DC01`: Windows Server 2022 Standard Evaluation (Desktop Experience)
 - `WIN11-CLIENT01`: Windows 11 Pro
 
-## Software and hardware
+## Software used
 
 - [Oracle VirtualBox](https://www.oracle.com/virtualization/technologies/vm/downloads/virtualbox-downloads.html)
-- 64-bit Intel or AMD host with virtualization enabled and enough free space for both virtual disks
-- [Windows Server 2022 Evaluation ISO](https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022) and [Windows 11 x64 ISO](https://www.microsoft.com/en-us/software-download/windows11) with a valid Pro license
-- Lab-only passwords and security answers
+- [Windows Server 2022 Evaluation ISO](https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022) and [Windows 11 x64 ISO](https://www.microsoft.com/en-us/software-download/windows11)
 
 ---
 
@@ -48,7 +46,7 @@ I set up a Windows Server 2022 VM and a Windows 11 Pro VM in VirtualBox for the 
 
    ![DC01 virtual machine summary](./screenshots/04-dc01-vm-summary.png)
 
-The VirtualBox name and Windows hostname are separate. Set the server hostname in Lab 01.
+The VirtualBox name and Windows hostname are separate.
 
 ## Step 2: Install Windows Server 2022 with Desktop Experience
 
@@ -58,7 +56,7 @@ The VirtualBox name and Windows hostname are separate. Set the server hostname i
 
    ![Windows Server 2022 Desktop Experience selected](./screenshots/05-server-desktop-experience-selected.png)
 
-   Desktop Experience includes the GUI used in these labs. Switching from Server Core requires reinstalling Windows.
+   Desktop Experience includes the GUI used in these labs.
 
 3. Accept the license terms and choose **Custom: Install Microsoft Server Operating System only (advanced)**.
 
@@ -72,7 +70,7 @@ The VirtualBox name and Windows hostname are separate. Set the server hostname i
 
 ## Step 3: Complete Windows Server sign-in and verify Server Manager
 
-1. On **Customize settings**, set a strong lab-only password for the local `Administrator` account.
+1. On **Customize settings**, set the password for the local `Administrator` account.
 
    ![Administrator account password creation screen](./screenshots/08-admin-password-creation.png)
 
@@ -126,7 +124,7 @@ The VirtualBox name and Windows hostname are separate. Set the server hostname i
 
 1. Boot `WIN11-CLIENT01` from the Windows 11 ISO.
 
-2. Select **Install Windows 11**. Accept the deletion warning only on the new, empty VM.
+2. Select **Install Windows 11** and acknowledge the deletion warning for the new VM.
 
    ![Windows 11 install option selected](./screenshots/17-windows-11-install-option.png)
 
@@ -138,7 +136,7 @@ The VirtualBox name and Windows hostname are separate. Set the server hostname i
 
    ![Windows 11 Pro selected](./screenshots/19-windows-11-pro-selected.png)
 
-5. Accept the license terms and select **Disk 0 Unallocated Space**. Verify the target disk size before installation.
+5. Accept the license terms and select **Disk 0 Unallocated Space** (60 GB).
 
    ![Windows 11 installation drive selected](./screenshots/20-windows-11-installation-drive.png)
 
@@ -166,13 +164,11 @@ The VirtualBox name and Windows hostname are separate. Set the server hostname i
 
    ![Local account name entered as localadmin](./screenshots/25-win11-localadmin-account.png)
 
-6. Use a unique lab password and fictional answers to the security questions.
+6. Set the local account password and complete the security questions.
 
    ![Local account password field redacted](./screenshots/26-win11-localadmin-password.png)
 
    ![First of three local account security questions with answer redacted](./screenshots/27-win11-security-questions.png)
-
-Use `.\localadmin` to sign in to the local account after joining the domain.
 
 ## Step 7: Verify the Windows 11 edition and version
 
@@ -184,7 +180,7 @@ In **Settings > System > About**, confirm that `localadmin` is a local account a
 
 NAT provides internet access during setup. Domain traffic uses the shared internal network, `AD-Lab`.
 
-With both VMs powered off, open **Settings > Network > Adapter 1** for each VM. Enable the adapter, set **Attached to** to **NAT** and check **Virtual Cable Connected**. Leave port forwarding empty.
+With both VMs powered off, open **Settings > Network > Adapter 1** for each VM. Enable the adapter, set **Attached to** to **NAT** and check **Virtual Cable Connected**.
 
 ![DC01 network adapter set to NAT](./screenshots/30-dc01-network-adapter-nat.png)
 
