@@ -8,7 +8,7 @@ User account → Global department group → Domain Local resource group → NTF
 
 ## Configuration
 
-`DC01` hosts the lab shares under `C:\Shares\Departments`. Apply these permissions only to new, empty lab folders. Use a separate member file server in production.
+For this lab, `DC01` hosts the departmental shares under `C:\Shares\Departments`. In production, these shares would typically be hosted on a separate file server.
 
 | Department | Global group | Domain Local permission group | SMB path |
 |---|---|---|---|
