@@ -6,8 +6,6 @@ I reduced manual data entry during onboarding by using PowerShell to create acco
 
 ## Step 1: Prepare the files
 
-Run the script only in the `corp.local` lab.
-
 1. Sign in to `DC01` as a domain administrator. Right-click **Windows PowerShell** and select **Run as administrator**.
 
    ![Open PowerShell as Administrator](./screenshots/27-open-powershell-as-administrator.png)
@@ -18,7 +16,7 @@ Run the script only in the `corp.local` lab.
    New-Item -ItemType Directory -Path 'C:\Lab03' -Force
    ```
 
-3. Save [bulk-users.csv](bulk-users.csv) and [Create-BulkUsers.ps1](Create-BulkUsers.ps1) in `C:\Lab03`. Older screenshots show `C:\Lab02`.
+3. Save [bulk-users.csv](bulk-users.csv) and [Create-BulkUsers.ps1](Create-BulkUsers.ps1) in `C:\Lab03`. The screenshots show `C:\Lab02`, the folder I used before reorganizing the project into six labs.
 
    <details>
    <summary>Creating the original CSV file</summary>
@@ -50,7 +48,7 @@ Run the script only in the `corp.local` lab.
    <details>
    <summary>Original script screenshots</summary>
 
-   The script linked above asks for a password. The original version stored it in the script.
+   After the lab, I updated the script to prompt for a password, use the new CSV path and stop on errors. These screenshots show the original version.
 
    ![Creating the PowerShell script](./screenshots/30-create-bulk-users-script.png)
 
