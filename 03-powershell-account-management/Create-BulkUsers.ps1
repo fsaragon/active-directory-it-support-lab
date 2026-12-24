@@ -1,4 +1,5 @@
-# Original provisioning logic with a secure temporary password prompt and updated Lab 03 CSV path.
+# Creates Active Directory users from a CSV file and adds each one to a department group.
+# Prompts for a temporary password and stops on the first error.
 
 Import-Module ActiveDirectory
 
